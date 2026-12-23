@@ -1,0 +1,58 @@
+/* menu-anim: Play-style tab bar and More sheet. Grey outline icons at rest; selected or hovered, a soft purple indicator grows behind the icon and the outline fills in ORBY purple */
+.fico{display:none}
+@media (max-width:760px){
+  .orby{--mpill:#ECE5F6;--mfill:var(--accent-text)}
+  .orby.dark{--mpill:#3A3247;--mfill:#C9B6E8}
+  nav.mbar .mdot,nav.mbar .mrip,nav.mbar .mind{display:none!important}
+  nav.mbar .mtab{-webkit-tap-highlight-color:transparent}
+  nav.mbar .mtab,nav.mbar .mtab:active,nav.mbar .mtab:hover{background:none!important;box-shadow:none!important}
+
+  /* the indicator */
+  nav.mbar .mtab .mi{position:relative;display:grid!important;place-items:center;width:58px!important;height:32px!important;border-radius:16px!important;background:none!important;box-shadow:none!important;transform:none!important;isolation:isolate}
+  nav.mbar .mtab .mi::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--mpill);opacity:0;transform:scaleX(.4);transition:transform .42s cubic-bezier(.2,0,0,1),opacity .22s cubic-bezier(.2,0,0,1)}
+  nav.mbar .mtab .mi>svg{grid-area:1/1;width:22px!important;height:22px!important;transition:opacity .28s cubic-bezier(.2,0,0,1),transform .42s cubic-bezier(.2,0,0,1),color .28s!important;animation:none!important}
+  nav.mbar .mtab .mi svg.oico{opacity:1;transform:scale(1)!important;stroke-width:1.75!important}
+  nav.mbar .mtab .mi svg.fico{display:block;opacity:0;transform:scale(.82)!important;color:var(--mfill)}
+  nav.mbar .mtab .mi .fico .c{fill:var(--mpill);stroke:var(--mpill)}
+  nav.mbar .mtab .mi .fico .s{fill:none}
+
+  /* label and icon colours move together */
+  nav.mbar .mtab,nav.mbar .mtab .mi,nav.mbar .mtab .ml{color:var(--mute)!important}
+  nav.mbar .mtab .ml{transition:color .28s cubic-bezier(.2,0,0,1)!important;font-weight:600!important}
+  nav.mbar.has-mind .mtab.on .mi::before{opacity:1;transform:scaleX(1)}
+  nav.mbar.has-mind .mtab.on .mi svg.oico{opacity:0;transform:scale(1.12)!important}
+  nav.mbar.has-mind .mtab.on .mi svg.fico{opacity:1;transform:scale(1)!important}
+  nav.mbar.has-mind .mtab.on .ml{color:var(--accent-text)!important;font-weight:700!important}
+  nav.mbar.has-mind .mtab.on .mi{color:var(--mfill)!important}
+  nav.mbar.has-mind .mtab:not(.on),nav.mbar.has-mind .mtab:not(.on) .mi,nav.mbar.has-mind .mtab:not(.on) .ml{color:var(--mute)!important}
+
+  /* touch: a short squeeze on the indicator */
+  nav.mbar .mtab.press .mi::before{transform:scaleX(.92) scaleY(.9);opacity:1;transition-duration:.12s}
+  nav.mbar .mtab.press .mi>svg{transform:scale(.92)!important;transition-duration:.12s}
+
+  /* More sheet tiles: the same language */
+  .msheet .mgi{-webkit-tap-highlight-color:transparent}
+  .msheet .mgi .ic{position:relative;display:grid!important;place-items:center;isolation:isolate;transition:background-color .3s cubic-bezier(.2,0,0,1),box-shadow .3s,transform .3s cubic-bezier(.2,0,0,1)!important}
+  .msheet .mgi .ic>svg{grid-area:1/1;transition:opacity .28s cubic-bezier(.2,0,0,1),transform .4s cubic-bezier(.2,0,0,1)}
+  .msheet .mgi .ic svg.fico{display:block;opacity:0;transform:scale(.82);color:var(--mfill)}
+  .msheet .mgi .ic .fico .c{fill:var(--mpill);stroke:var(--mpill)}
+  .msheet .mgi .ic .fico .s{fill:none}
+  .msheet .mgi[aria-current="page"] .ic,.msheet .mgi:active .ic{background:var(--mpill)!important;box-shadow:none!important}
+  .msheet .mgi[aria-current="page"] .ic svg.oico,.msheet .mgi:active .ic svg.oico{opacity:0;transform:scale(1.1)}
+  .msheet .mgi[aria-current="page"] .ic svg.fico,.msheet .mgi:active .ic svg.fico{opacity:1;transform:scale(1)}
+  .msheet .mgi[aria-current="page"] .lb,.msheet .mgi:active .lb{color:var(--accent-text)!important;font-weight:700}
+  .msheet .mgi:active .ic{transform:scale(.94)}
+}
+@media (hover:hover) and (max-width:760px){
+  nav.mbar.has-mind .mtab:hover .mi::before{opacity:1;transform:scaleX(1)}
+  nav.mbar.has-mind .mtab:hover .mi svg.oico{opacity:0;transform:scale(1.12)!important}
+  nav.mbar.has-mind .mtab:hover .mi svg.fico{opacity:1;transform:scale(1)!important}
+  nav.mbar.has-mind .mtab:hover .ml{color:var(--accent-text)!important}
+  .msheet .mgi:hover .ic{background:var(--mpill)!important;box-shadow:none!important}
+  .msheet .mgi:hover .ic svg.oico{opacity:0;transform:scale(1.1)}
+  .msheet .mgi:hover .ic svg.fico{opacity:1;transform:scale(1)}
+  .msheet .mgi:hover .lb{color:var(--accent-text)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  nav.mbar .mtab .mi::before,nav.mbar .mtab .mi>svg,.msheet .mgi .ic,.msheet .mgi .ic>svg{transition-duration:.01s!important}
+}

@@ -1,0 +1,2 @@
+/* desktop detail panes: less dead space between the header and the first block */
+@media (min-width:761px){main.main .fdet>.fdb{padding-top:16px!important}}

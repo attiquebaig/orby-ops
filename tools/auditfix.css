@@ -1,0 +1,114 @@
+/* audit fixes: alignment, overflow and theme corrections only (no new styles) */
+ /* both sizes */
+html body .fxr .frb .t>b{overflow-wrap:normal!important}
+html body .fxr:not(.cxr) .frb .t>b{flex:none!important;white-space:nowrap!important}
+html body .axcite{font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"ss01" 0,"calt" 0}
+html body .lact .ltr .mlink{padding:0;margin:0;min-height:0;text-align:left}
+html body .mrow .mr4 .mroute{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body .mrow .mr4 .mchip{flex:none}
+html body .mrow .mr4 .mdraftmk{flex:none}
+ /* dark: native controls, logo and faint brand-purple marks */
+.orby.dark input,.orby.dark select,.orby.dark textarea{color-scheme:dark}
+.orby.dark input[type=checkbox]:not(.ckb):not([class*=tog]){accent-color:#7B56B0}
+.orby.dark img[alt="ORBY"]{content:url("../img/orby-logo-dark.png")}
+.orby.dark .mudot{background:color-mix(in srgb,var(--accent) 72%,#fff)!important}
+.orby.dark aside.panel .dot,.orby.dark .fzm.acc .fzmd,.orby.dark .snow{background:color-mix(in srgb,var(--accent) 72%,#fff)}
+.orby.dark .fzline,.orby.dark .fzdash{stroke:color-mix(in srgb,var(--accent) 72%,#fff)!important}
+.orby.dark .fzpt>i{border-color:color-mix(in srgb,var(--accent) 72%,#fff)!important}
+.orby.dark .cta-soft:not(.hide-t):not(:hover){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-text) 26%,transparent)}
+.orby.dark .obadge{background:#C9372C!important;color:#fff!important}
+.orby.dark [style*="background: var(--warn);"],.orby.dark [style*="background:var(--warn);"]{color:#1D1E22!important}
+html body .orby.dark .danger{color:#FF9C8F}
+.orby .kz.yellow,.orby .kmx .yellow,.orby .kz.yellow *,.orby .kmx .yellow *{color:#1D1E22!important}
+ /* light: status words a touch darker so they read at small sizes; the pill colours stay */
+.orby:not(.dark) .fpill.ok,.orby:not(.dark) .mchip.ok,.orby:not(.dark) .fzup,.orby:not(.dark) .fzchip.ok,.orby:not(.dark) .krb.ok,.orby:not(.dark) .elok,.orby:not(.dark) .xok,html body .orby:not(.dark) .cxr .frb .t .fpill.ok{color:color-mix(in srgb,var(--ok) 78%,#000)}
+.orby:not(.dark) .fpill.alert,.orby:not(.dark) .mchip.alert,html body .orby:not(.dark) .cxr .frb .t .fpill.alert,.orby:not(.dark) .axbad,.orby:not(.dark) .ovm-pill.alert,.orby:not(.dark) .cgn.alert,.orby:not(.dark) .axcrit{color:color-mix(in srgb,var(--alert) 86%,#000)}
+.orby:not(.dark) .fpill.warn,.orby:not(.dark) .mchip.warn,html body .orby:not(.dark) .cxr .frb .t .fpill.warn{color:color-mix(in srgb,var(--warn) 90%,#000)}
+.orby:not(.dark) .fpill.mute,html body .orby:not(.dark) .cxr .frb .t .fpill.mute{color:color-mix(in srgb,var(--mute) 88%,#000)}
+html body .cgh span{opacity:1}
+html body .pchan i:not(.on){color:color-mix(in srgb,var(--ink) 56%,transparent)}
+ /* desktop and tablet */
+@media (min-width:761px){
+  html body .mduet .lth,html body .mduet .ltr{grid-template-columns:.8fr 1.6fr 1.5fr 1fr 148px}
+  html body .mduet .ltr>.mra{justify-self:end}
+  html body .kfol .ktr .fpill{white-space:normal;max-width:100%;line-height:1.35}
+  html body .ctbl .ltr.cr,html body .ltbl .ltr.exr{font-size:13.5px}
+  html body .main.epage .eltbl .lth,html body .orby.dark .main.epage .eltbl .lth{background:var(--surf);border-radius:0}
+}
+@media (min-width:1101px){
+  html body main.ovp,html body main:has(>.rqgrid){padding-left:22px!important;padding-right:32px!important}
+  html body main:has(>.rqgrid){padding-bottom:28px!important}
+  html body main.main.bpage.bpage{padding-bottom:28px!important}
+  html body main.main.kpage:not(.fzpage){height:calc(100dvh - var(--mtop,64px))}
+}
+@media (min-width:1101px) and (max-width:1340px){
+  html body .ldet .ldh{flex-wrap:wrap;row-gap:12px}
+  html body .ldet .ldh .tt{flex:1 1 calc(100% - 70px)}
+  html body .ldet .ldh .acts{flex:1 1 100%;margin-left:0;justify-content:flex-start}
+  html body .tgrid{min-width:1100px}
+  html body .axph,html body .axpr{grid-template-columns:150px repeat(6,minmax(0,1fr));min-width:0}
+  html body .axpr .dfield{padding-left:10px;padding-right:28px!important;background-position:right 8px center!important;font-size:12.5px}
+  html body .axret .lth,html body .axret .ltr{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.75fr) minmax(0,1.6fr)}
+  html body .axret .dfield{padding-left:12px;padding-right:32px!important}
+  html body .axapt .lth,html body .axapt .ltr{grid-template-columns:minmax(0,.65fr) minmax(0,.9fr) minmax(0,1.45fr) minmax(0,1.05fr) 112px 72px}html body .axapt .fpill{white-space:nowrap}
+  html body [data-s="ops.rlabel"]{font-size:12.5px;padding-left:10px;padding-right:6px}
+}
+@media (min-width:761px) and (max-width:1180px){
+  html body .wtbl .ltr>.wnet{grid-column:2}
+  html body .wtbl .ltr>.wst{grid-column:3/-1}
+}
+@media (min-width:761px) and (max-width:1100px){
+  html body .lrow{grid-template-columns:42px minmax(0,1fr) auto 20px!important}
+}
+@media (min-width:761px) and (max-width:1000px){
+  html body .fzsum{grid-template-columns:minmax(0,1fr)}
+  html body .fzchart{flex:none;height:180px}
+  html body .axbody>.bhd{flex-wrap:wrap;row-gap:10px}html body .axbody>.bhd>div:first-child{flex:1 1 100%}
+  html body .axint{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'n s' 'w w' 'a a'}
+  html body .axint:not(:has(.axia)){grid-template-areas:'n s' 'w w'}
+}
+ /* phone */
+@media (max-width:760px){
+  html body main.main.spage.spage,html body main.main.fpage.fpage{padding-left:16px!important;padding-right:16px!important}
+  html body .fxr:not(.cxr) .frb .t{flex-wrap:wrap!important;row-gap:1px}html body .fxr:not(.cxr) .frb .t>span:not(.fpill):not([class*=pill]){order:5;flex:1 1 100%!important;overflow-wrap:normal!important}
+  html body .crow2>.ssearch{margin-right:0!important;width:100%!important;max-width:none!important}
+  html body .crow2:not(:has(.cfslot))>.ssearch{grid-column:1/-1!important}
+  html body header.top [data-askbtn]{align-content:center!important}
+  html body:not(.mpush) main.main.mpage.cpage[data-mpage][data-mpage]{padding-bottom:104px!important}
+  html body .mltop{padding-left:4px;padding-right:4px}html body .mscroll{padding-left:4px;padding-right:4px}
+  html body .rqi.sel{background:transparent;box-shadow:none}html body .rqi.sel::before{display:none}
+  html body.mpush main.cpage>.crow2{display:none!important}
+  html body .ltbl>.ltr.mxh{display:none!important}
+  html body .fzpage .ltbl+.mxmore{display:flex!important;align-items:center;justify-content:center;width:100%!important;max-width:none!important;height:44px!important;padding:0 16px!important;white-space:nowrap;margin:10px 0 2px;border:0;border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent-text,var(--accent));font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+  html body .orby.dark .fzpage .ltbl+.mxmore{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+  html body .dlg .fpill,html body [role=dialog] .fpill{white-space:normal;max-width:100%}
+  html body .kch>[data-mtrack],html body .kch>[data-kpub]{margin-left:0;margin-right:auto}
+  html body .tm>small,html body .ktime small{font-size:11px}html body .ovm-pill.sm,html body em.axyou,html body em.axcrit,html body .axnh>span{font-size:11.5px}
+  html body .dstage{gap:4px}html body .dstage li{min-width:0;font-size:11.5px;line-height:1.25}
+  html body .bz.ztiles{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px}
+  html body .fzlink{position:relative}html body .fzlink::after{content:'';position:absolute;inset:-13px -8px}
+  html body .axnc{cursor:pointer;padding:13px;margin:-13px}
+  html body input[type=time].dfield{padding-left:10px;padding-right:6px}
+  html body .cnote summary{flex-wrap:wrap}html body .cnote summary>:nth-child(2){flex:1 1 calc(100% - 84px)}html body .cnote summary .fpill{order:5;margin-left:44px}
+  html body .v-travel .fli{flex-wrap:wrap}html body .v-travel .fli .b{flex:1 1 calc(100% - 52px)}html body .v-travel .fli .r{flex:1 1 100%;margin-left:44px;justify-content:flex-start}
+  html body .cpage:has(>.cws.v-travel) .fact>.cta,html body .cpage:has(>.cws.v-notes) .fact>.cta{display:none!important}
+  html body header.top .mtitle{display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .orby.dark.dark .ovp .ocard.ocard .ohead>span.oic{background:color-mix(in srgb,var(--alert) 18%,transparent)}
+  .af-fab{transition:translate .28s var(--e),opacity .2s!important}
+  body.fabhide .af-fab{translate:0 96px;opacity:0;pointer-events:none}
+  .af-fade{position:fixed;left:0;right:0;bottom:0;height:86px;pointer-events:none;z-index:29;background:linear-gradient(to top,var(--bg) 80%,transparent)}
+  .af-fade[hidden]{display:none}
+}
+@media (max-width:350px){
+  html body .mrow .mr4{flex-wrap:wrap;row-gap:4px}html body .mrow .mr4 .mroute{flex:0 0 auto;max-width:100%}
+  html body .axhid,html body .axhact,html body .axhact>*{min-width:0}html body .axhp .fpill{max-width:100%;white-space:normal}html body .axhact>.cta-soft{padding-left:10px;padding-right:10px}
+  html body .otbl .ltr.or,html body .eltbl .ltr.elr{grid-template-columns:minmax(0,1fr)!important}
+  html body .otbl .ltr.or>*,html body .eltbl .ltr.elr>*{grid-area:auto!important;justify-self:start!important;text-align:left!important}
+  html body .fzx span:nth-child(even){visibility:hidden}
+}
+ /* sign-in fits a laptop screen */
+@media (min-width:1101px) and (max-height:1060px){
+  html body .lshell{padding:20px 40px 14px;gap:12px}
+  html body .lbox{min-height:min(880px,calc(100vh - 86px))}
+  html body .fside{padding-top:26px;padding-bottom:22px}html body .fside .vw{gap:16px}
+}

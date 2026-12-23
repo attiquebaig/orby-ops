@@ -1,0 +1,10 @@
+
+/* requests: title in the top bar; on phones a floating New request button */
+.tbtitle{display:none}
+@media (max-width:760px){
+  .tbpage header.top .mtitle{opacity:1!important;transform:none!important}
+  .tbpage main.main>header.rv{display:contents!important}
+  .tbpage main.main>header.rv>div:first-child{display:none!important}
+}
+/* every screen: the back control is just the arrow */
+@media (max-width:760px){header.top.rootback:not(.pushed) .mback .mbl{display:none!important}header.top.rootback:not(.pushed) .mback{padding:0 10px!important;width:44px;justify-content:center}}

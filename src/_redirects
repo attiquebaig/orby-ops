@@ -1,0 +1,8 @@
+# Unknown addresses go to the right page instead of a 404.
+/overview/*    /overview/    301
+/requests/*    /requests/    301
+/crew/*        /crew/        301
+/crew-app/*    /crew-app/    301
+/login         /             301
+/login/*       /             301
+/*             /             301

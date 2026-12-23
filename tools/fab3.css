@@ -1,0 +1,6 @@
+/* fab: plain plus, no filled tile behind it */
+@media (max-width:760px){
+  html body main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd]){background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;color:var(--accent-text)!important;-webkit-tap-highlight-color:transparent}
+  html body main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd])>svg{width:30px!important;height:30px!important;stroke-width:2.4!important;filter:drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 4px var(--bg)) drop-shadow(0 0 6px var(--bg))}
+  html body main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd]):active{transform:scale(.9)!important;box-shadow:none!important}
+}

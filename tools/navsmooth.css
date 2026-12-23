@@ -1,0 +1,6 @@
+/* nav-smooth: page-to-page navigation keeps the current page on screen until the next one is ready, then cross-fades */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}
+@media (max-width:760px){html body nav.mbar{view-transition-name:orby-mbar}}
+::view-transition-group(orby-mbar){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

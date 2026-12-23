@@ -1,0 +1,6 @@
+/* dropdown arrow spacing: one chevron, 12px from the right edge, on every boxed dropdown */
+.orby select.dfield,.orby select.hfield,.orby select.csel{-webkit-appearance:none!important;appearance:none!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378757F' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px 16px!important;padding-right:40px!important;text-overflow:ellipsis;cursor:pointer}
+.orby.dark select.dfield,.orby.dark select.hfield,.orby.dark select.csel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A9A6B3' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important}
+.orby select.dfield:disabled{cursor:not-allowed;opacity:.6}
+.orby select.dfield::-ms-expand{display:none}
+.orby .cfsel{padding-right:14px}

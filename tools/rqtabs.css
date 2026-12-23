@@ -1,0 +1,14 @@
+/* rqtabs: stage tabs and search inside the All requests list */
+.rqrow-empty{display:none!important}
+section.rqlist>.rqtop{position:sticky;top:-12px;z-index:3;margin:-12px -12px 4px;padding:12px 12px 10px;background:inherit;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+section.rqlist>.rqtop>div:first-child{margin:0!important}
+.rqtools{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rqtools>.rtabs{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;align-self:stretch;flex-wrap:nowrap!important;mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.rqtools>.rtabs>[role="tab"]{scroll-snap-align:start}
+.rqtools>.rtabs:hover{mask-image:none;-webkit-mask-image:none}
+.rqtools>label{flex:none!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;height:40px!important;min-height:40px!important;align-items:center!important}
+.rqtools>label input{width:100%}
+@media (max-width:760px){
+  section.rqlist>.rqtop{position:static;margin:0 0 4px;padding:0 0 10px;background:none}
+  .rqtools>.rtabs>[role="tab"]{min-height:40px}
+}

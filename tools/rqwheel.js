@@ -1,0 +1,2 @@
+/* requests tabs: a vertical mouse wheel slides the tab row sideways on desktop */
+(function(){var t=document.querySelector('section.rqlist .rtabs');if(!t)return;t.addEventListener('wheel',function(e){if(t.scrollWidth<=t.clientWidth+2||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var max=t.scrollWidth-t.clientWidth,n=Math.max(0,Math.min(max,t.scrollLeft+e.deltaY));if(n===t.scrollLeft)return;e.preventDefault();t.scrollLeft=n;},{passive:false});})();

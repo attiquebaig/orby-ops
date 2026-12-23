@@ -1,0 +1,5 @@
+/* m-push-clean: phone only, a pushed detail hides the list's tabs and search */
+@media (max-width:760px){
+  html body.cpush.mpush main.cpage>.crow2{display:none!important}
+  html body.cpush.mpush main.cpage>section.cws{margin-top:0!important}
+}

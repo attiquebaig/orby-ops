@@ -1,0 +1,4 @@
+/* overview on desktop: the page fits the screen; the greeting stays, the dashboard scrolls */
+@media (min-width:1101px){
+  html body main.main.ovp.ovfit{height:calc(100dvh - var(--mtop,64px))!important;max-height:calc(100dvh - var(--mtop,64px))!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;box-sizing:border-box}
+}

@@ -1,0 +1,22 @@
+
+/* mobile menu: neutral grey at rest, ORBY purple on hover, press and for the current page */
+@media (max-width:760px){
+  nav.mbar .mtab,nav.mbar .mtab .ml,nav.mbar .mtab .mi{color:var(--mute)!important;transition:color .25s var(--e),background-color .25s var(--e),box-shadow .25s var(--e)}
+  nav.mbar .mtab .mi svg.oico{color:inherit}
+  nav.mbar .mtab[aria-current="page"],nav.mbar .mtab[aria-current="page"] .ml,nav.mbar .mtab[aria-current="page"] .mi,
+  nav.mbar .mtab.mgo,nav.mbar .mtab.mgo .ml,nav.mbar .mtab.mgo .mi{color:var(--accent-text)!important}
+  nav.mbar:has(.mgo) .mtab[aria-current="page"]:not(.mgo),nav.mbar:has(.mgo) .mtab[aria-current="page"]:not(.mgo) .ml,nav.mbar:has(.mgo) .mtab[aria-current="page"]:not(.mgo) .mi{color:var(--mute)!important}
+  nav.mbar .mtab:active,nav.mbar .mtab:active .ml,nav.mbar .mtab:active .mi{color:var(--accent-text)!important}
+  nav.mbar .mdot{background:var(--accent-text)}
+  .msheet .mgi .lb,.msheet .mgi .ic{color:var(--mute)!important;transition:color .25s var(--e),box-shadow .25s var(--e),transform .25s var(--e)}
+  .msheet .mgi[aria-current="page"] .lb,.msheet .mgi[aria-current="page"] .ic,.msheet .mgi:active .lb,.msheet .mgi:active .ic{color:var(--accent-text)!important}
+  .msheet .mrowb,.msheet .mrowb svg.oico{transition:color .25s var(--e)}
+  .msheet .mrowb:active,.msheet .mrowb:active svg.oico{color:var(--accent-text)!important}
+}
+@media (hover:hover) and (max-width:760px){
+  nav.mbar .mtab:hover,nav.mbar .mtab:hover .ml,nav.mbar .mtab:hover .mi{color:var(--accent-text)!important}
+  nav.mbar .mtab:hover .mi{box-shadow:3px 3px 8px var(--sh),-3px -3px 8px var(--hi)}
+  .msheet .mgi:hover .lb,.msheet .mgi:hover .ic{color:var(--accent-text)!important}
+  .msheet .mgi:hover .ic{transform:translateY(-1px)}
+  .msheet .mrowb:hover,.msheet .mrowb:hover svg.oico{color:var(--accent-text)!important}
+}

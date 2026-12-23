@@ -1,0 +1,12 @@
+/* tables: space after amount columns, action buttons centred in their row */
+@media (min-width:761px){
+  .ltbl>.lth>.tnsep+*,.ltbl>.ltr>.tnsep+*{padding-left:28px!important;box-sizing:border-box}
+  .ltbl>.ltr>.tact{align-self:center!important;margin-top:0!important;margin-bottom:0!important}
+  .ltbl>.ltr>.tact>*{margin-top:0!important;margin-bottom:0!important}
+}
+@media (min-width:761px) and (max-width:1366px){
+  .ltbl>.lth>.tnsep+*,.ltbl>.ltr>.tnsep+*{padding-left:16px!important}
+}
+@media (min-width:761px) and (max-width:1240px){
+  .ltbl>.lth>.tnsep+*,.ltbl>.ltr>.tnsep+*{padding-left:8px!important}
+}

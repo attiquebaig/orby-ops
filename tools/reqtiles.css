@@ -1,0 +1,9 @@
+/* request detail on phones: key facts as compact tiles instead of a divided panel */
+@media (max-width:760px){
+  html body.tbpage [data-req]>.strip{gap:8px!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+  html body.tbpage [data-req]>.strip>div,html body .rqdetail [data-req]>.strip>div{padding:11px 14px 10px!important;border:0!important;border-radius:16px!important;background:var(--surf)!important;box-shadow:var(--nm)!important;gap:2px!important}
+  html body.tbpage [data-req]>.strip>div:nth-child(odd):not(:first-child){padding-left:14px!important;border-left:0!important}
+  html body.tbpage [data-req]>.strip>div>span:nth-child(1){font-size:11px!important}
+  html body.tbpage [data-req]>.strip>div>span:nth-child(2){font-size:15px!important}
+  html body.tbpage [data-req]>.strip>div>span:nth-child(3){font-size:12px!important}
+}

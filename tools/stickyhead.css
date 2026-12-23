@@ -1,0 +1,6 @@
+/* desktop: the top bar (ORBY Ops logo, search, Ask ORBY) stays in place while the page scrolls; the sidebar sits below it */
+@media (min-width:761px){
+  html body header.top{position:sticky!important;top:0!important;z-index:40!important;background:color-mix(in srgb,var(--bg) 88%,transparent)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .25s var(--e),border-color .25s var(--e)}
+  html body header.top.scrolled{box-shadow:0 10px 24px -18px rgba(20,14,40,.28)}
+  html body aside.panel{top:104px!important;max-height:calc(100dvh - 128px)!important}
+}

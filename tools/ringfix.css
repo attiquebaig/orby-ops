@@ -1,0 +1,15 @@
+/* phone: aircraft-ready ring label sized to sit inside the ring */
+@media (max-width:760px){
+  html body main svg[aria-label$="percent ready"]{width:64px!important;height:64px!important}
+  html body main.ovp section.okpi>.k3 svg[aria-label$="percent ready"] text.ov-num,html body main svg[aria-label$="percent ready"] text{font-size:14px!important;font-weight:650!important;letter-spacing:-.02em!important;dominant-baseline:auto}
+}
+@media (max-width:760px){
+  html body main.ovp>section.ocard+section.okpi{margin-top:-14px!important}
+}
+@media (max-width:340px){
+  html body.ovpage header.top img{height:16px!important;width:auto!important}
+  html body.ovpage header.top{padding-left:12px!important;padding-right:10px!important}
+}
+@media (max-width:760px){
+  html body main.ovp>section.ocard{border-radius:15px!important}
+}

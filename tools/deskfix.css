@@ -1,0 +1,14 @@
+/* desktop: purple sidebar hover, notification tabs fully visible */
+@media (hover:hover) and (min-width:761px){
+  .orby aside .nav,.orby .railbox .nav{transition:color .25s var(--e),background-color .25s var(--e)}
+  .orby aside .nav:not(.on):hover,.orby .railbox .nav:not(.on):hover{color:var(--accent-text);background:var(--accent-soft)}
+  .orby aside .nav:not(.on):hover .ico,.orby .railbox .nav:not(.on):hover .ico{background:transparent;color:var(--accent-text)}
+  .orby aside .nav:not(.on):hover .lbl,.orby .railbox .nav:not(.on):hover .lbl{color:var(--accent-text)}
+  .orby aside .nav.on:hover,.orby .railbox .nav.on:hover{color:var(--accent-text)}
+}
+@media (min-width:761px){
+  html body .npop .ntabs[role="tablist"]{flex:none!important;height:auto!important;min-height:42px;overflow:visible!important;margin:2px 16px 10px!important;width:auto!important;box-sizing:border-box;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:0!important}
+  html body .npop .ntabs[role="tablist"]>[role="tab"]{min-height:34px;width:100%;padding:0 10px!important;font-size:13.5px!important;white-space:nowrap}
+  html body .npop .nhead{flex:none}
+  html body .npop .nlist{border-top:1px solid var(--line)}
+}

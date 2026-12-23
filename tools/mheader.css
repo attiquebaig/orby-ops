@@ -1,0 +1,36 @@
+/* m-header: phone header gets the ORBY AI button; notifications open as a bottom sheet */
+@media (max-width:760px){
+  html body header.top [data-askbtn]{display:grid!important;place-items:center;width:44px!important;height:44px!important;min-width:44px;padding:0!important;margin:0!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;color:var(--accent-text,var(--accent))!important;font-size:0!important;line-height:0!important;gap:0!important;-webkit-tap-highlight-color:transparent;transition:background-color .2s ease,transform .15s ease}
+  html body header.top [data-askbtn] svg{width:21px!important;height:21px!important;margin:0!important}
+  html body header.top [data-askbtn]:active{transform:scale(.94);background:var(--accent-soft)!important}
+  html body header.top .hact{gap:2px!important}
+  html body.tbx main.main>header.rv{right:102px!important}
+  html body header.top.pushed .mtitle{right:102px!important}
+  /* one AI icon only: if the page's own top-bar actions already carry the AI sparkle (Messages: AI drafts), hide the header copy */
+  html body.tbx:has(main.main>header.rv path[d^="M12 3l1.8 5.2"]) header.top [data-askbtn]{display:none!important}
+  html body.tbx:has(main.main>header.rv path[d^="M12 3l1.8 5.2"]) main.main>header.rv{right:56px!important}
+  /* notifications: bottom sheet */
+  html body .npop{position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:min(84dvh,720px)!important;border-radius:26px 26px 0 0!important;padding-bottom:max(8px,env(safe-area-inset-bottom))!important;z-index:91!important;box-shadow:0 -18px 50px -22px rgba(20,10,40,.38),0 -1px 0 var(--line)!important;animation:npsUp .44s cubic-bezier(.22,1,.36,1) both!important;will-change:transform;overscroll-behavior:contain}
+  html body .npop.out,html body .npop.mout{animation:npsDown .28s cubic-bezier(.4,0,.9,.6) both!important}
+  html body .npop::before{content:'';display:block;flex:none;width:40px;height:5px;border-radius:3px;margin:10px auto 0;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+  html body .npop .ntabs{height:auto!important;min-height:44px;overflow:visible!important;flex:none;margin:0 16px 6px!important;width:auto!important;box-sizing:border-box}
+  html body .npop .nlist{flex:1 1 auto;min-height:0;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+  html body .npop.drag{animation:none!important;transition:none!important}
+  html body .npop.snap{transition:transform .3s cubic-bezier(.22,1,.36,1)!important}
+  @keyframes npsUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  @keyframes npsDown{from{transform:translateY(var(--npdy,0px))}to{transform:translateY(100%)}}
+  .npscrim{position:fixed;inset:0;z-index:90;background:rgba(18,10,36,.34);opacity:0;pointer-events:none;transition:opacity .32s ease;-webkit-tap-highlight-color:transparent}
+  .npscrim.on{opacity:1;pointer-events:auto}
+  html.np-open,html.np-open body{overflow:hidden!important}
+  html.np-sheet body header.top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}
+  html body nav.mbar{transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+  html.np-open body nav.mbar{transform:translateY(130%)!important;opacity:0}
+}
+@media (max-width:360px){
+  html body header.top [data-askbtn],html body header.top [data-nbtn]{width:40px!important;min-width:40px!important}
+  html body header.top .hact{gap:0!important}
+  html body.tbx main.main>header.rv{right:88px!important}
+  html body header.top.pushed .mtitle{right:88px!important}
+  html body header.top .mtitle{font-size:16px!important}
+}
+@media (prefers-reduced-motion:reduce){html body .npop,html body .npop.out,html body .npop.mout{animation:none!important}}

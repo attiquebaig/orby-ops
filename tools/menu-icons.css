@@ -1,0 +1,20 @@
+
+/* mobile menu: icon weight, active state and press feedback */
+@media (max-width:760px){
+  nav.mbar .mtab .mi svg.oico{transition:transform .38s cubic-bezier(.34,1.56,.64,1),stroke-width .2s}
+  nav.mbar .mtab .ml{font-size:11px!important;font-weight:600!important;letter-spacing:.005em;transition:color .2s}
+  nav.mbar .mtab[aria-current="page"] .mi svg.oico,nav.mbar .mtab.mgo .mi svg.oico{stroke-width:2.1;transform:translateY(-1px)}
+  nav.mbar:has(.mgo) .mtab[aria-current="page"]:not(.mgo) .mi svg.oico{stroke-width:1.75;transform:none}
+  nav.mbar .mtab.mgo .mi svg.oico{animation:mpop .42s cubic-bezier(.34,1.56,.64,1)}
+  nav.mbar .mtab:active .mi svg.oico{transform:scale(.86)}
+  @keyframes mpop{0%{transform:scale(.86)}60%{transform:scale(1.08) translateY(-1px)}100%{transform:translateY(-1px)}}
+  .msheet .mgi .ic svg.oico{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .msheet .mgi:active .ic svg.oico{transform:scale(.86)}
+  .msheet .mgi[aria-current="page"] .ic svg.oico{stroke-width:2.1}
+  .msheet .mrowb svg.oico{flex:none;color:var(--ink2)}
+}
+@media (hover:hover) and (max-width:760px){
+  .msheet .mgi:hover .ic svg.oico{transform:translateY(-1px)}
+  nav.mbar .mtab:hover .mi svg.oico{transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion:reduce){nav.mbar .mtab .mi svg.oico,.msheet .mgi .ic svg.oico{transition:none;animation:none!important}}

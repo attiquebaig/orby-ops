@@ -1,0 +1,5 @@
+/* brand: the OPS wordmark sits beside the ORBY logo on phones too, as on desktop */
+@media (max-width:760px){
+  html body header.top>a[aria-label="ORBY Ops home"]{gap:7px!important;align-items:center!important}
+  html body header.top>a[aria-label="ORBY Ops home"]>span{display:block!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.22em!important;color:var(--mute)!important;padding-top:3px!important;line-height:1}
+}

@@ -1,0 +1,12 @@
+
+/* mobile: back to the previous screen, same place and style as the pushed-screen back */
+@media (max-width:760px){
+  header.top.rootback:not(.pushed)>a:first-of-type{display:none!important}
+  header.top.rootback:not(.pushed) .mback{display:flex;align-items:center;gap:0;flex:none;height:44px;padding:0 12px 0 10px;margin-left:-10px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:600;letter-spacing:-.01em;cursor:pointer;position:relative;z-index:2;-webkit-tap-highlight-color:transparent;transition:background .2s}
+  header.top.rootback:not(.pushed) .mback svg{margin-left:-6px}
+  header.top.rootback:not(.pushed) .mback:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+  header.top.rootback:not(.pushed) .mback:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .mback .mbl{display:none}
+  header.top.rootback:not(.pushed) .mback .mbl{display:inline;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header.top.rootback.titled:not(.pushed) .mback .mbl{display:none}
+}

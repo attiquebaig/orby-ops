@@ -1,0 +1,8 @@
+/* requests on desktop: the page stays fixed; the request list and the request detail scroll on their own */
+@media (min-width:1101px){
+  html body main.main:has(>.rqgrid){height:calc(100dvh - 64px)!important;min-height:520px;box-sizing:border-box;display:flex!important;flex-direction:column!important;overflow:hidden!important;padding-bottom:20px!important}
+  html body main.main:has(>.rqgrid)>.rqgrid{flex:1 1 0%!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important}
+  html body main.main>.rqgrid>.rqlist,html body main.main>.rqgrid>.rqdetail{position:relative!important;top:auto!important;height:100%!important;max-height:none!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 18%,transparent) transparent;box-sizing:border-box}
+  html body main.main>.rqgrid>.rqlist{padding-bottom:12px!important}
+  html body main.main>.rqgrid>.rqdetail{scroll-padding-top:12px}
+}

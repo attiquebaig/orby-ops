@@ -1,0 +1,27 @@
+/* settings phone: cleaner field order and alignment */
+@media (max-width:760px){
+  /* fuel density: defaults side by side, then your figure and its source full width */
+  .axfuel .ltr>[data-l="Platform default"]{order:1}
+  .axfuel .ltr>[data-l="In use"]{order:2}
+  .axfuel .ltr>[data-l="Your figure"]{order:3;grid-column:1/-1}
+  .axfuel .ltr>[data-l="Source"]{order:4;grid-column:1/-1}
+  .axfuel .ltr>span:first-child{order:0}
+  .axfuel .ltr .dfield{height:44px;font-size:15px;width:100%}
+  /* record retention: minimum and basis side by side, then the period you keep, full width */
+  .axret .ltr>[data-l="Legal minimum"]{order:1}
+  .axret .ltr>[data-l="Basis"]{order:2}
+  .axret .ltr>[data-l="You keep it"]{order:3;grid-column:1/-1}
+  .axret .ltr>.axcite{order:4;grid-column:1/-1}
+  .axret .ltr>span:first-child{order:0}
+  .axret .ltr [data-l="You keep it"] select,.axret .ltr [data-l="You keep it"] .dfield{width:100%;max-width:none}
+  /* integrations: a connect button sits under the description, not beside the name */
+  .axint:has(.axis button){grid-template-columns:minmax(0,1fr);grid-template-areas:'n' 'w' 's'}
+  .axint:has(.axis button):has(.axia){grid-template-areas:'n' 'w' 's' 'a'}
+  .axint:has(.axis button) .axis{justify-self:start;margin-top:4px}
+  /* setting cards with a status and a button: the title gets the full width */
+  .axrowcard:has(.fpill){flex-wrap:wrap;row-gap:10px}
+  .axrowcard:has(.fpill)>span:first-child{flex:1 1 100%}
+  .axrowcard:has(.fpill)>.fpill{margin-right:auto!important}
+  /* text buttons line up with the text above them */
+  .axpane .ltr .gact>.gghost:first-child{margin-left:-10px}
+}

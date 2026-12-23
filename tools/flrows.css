@@ -1,0 +1,6 @@
+/* overview upcoming flights: a little more room inside each row (desktop) */
+@media (min-width:761px){
+  html body main.ovp #flights li.spread>a.frow{padding:14px 28px!important;column-gap:24px!important;align-items:center!important}
+  html body main.ovp #flights li.spread>a.frow>span:first-child{gap:5px!important}
+  html body main.ovp #flights li.spread>a.frow>span:nth-child(2){gap:6px!important}
+}

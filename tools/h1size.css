@@ -1,0 +1,4 @@
+/* page headings: one balanced size on every desktop page */
+@media (min-width:761px){
+  html body main.main h1.h1,html body main.main>header h1,html body main.main>div>h1,html body main.main .fhd h1,html body main.main .mphd h1,html body main.main .shd h1,html body main.main.ovp>header.rv h1.ovh{font-size:27px!important}
+}

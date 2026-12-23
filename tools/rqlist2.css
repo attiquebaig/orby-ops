@@ -1,0 +1,11 @@
+/* requests list: search, then tabs, then the rows; tabs never cut off */
+html body section.rqlist .rqtools{display:flex!important;flex-direction:column!important;gap:10px!important}
+html body section.rqlist .rqtools>label{order:0!important;width:auto!important;margin:0!important}
+html body section.rqlist .rqtools>.rtabs[role="tablist"]{order:1!important;display:flex!important;flex-wrap:nowrap!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;width:auto!important;max-width:100%!important;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+html body section.rqlist .rqtools>.rtabs[role="tablist"]::-webkit-scrollbar{display:none}
+html body section.rqlist .rqtools>.rtabs>[role="tab"]{flex:none!important;scroll-snap-align:start;white-space:nowrap;padding:0 14px!important}
+@media (min-width:1101px){
+  html body main.main>.rqgrid>section.rqlist{display:flex!important;flex-direction:column!important;overflow:hidden!important;padding-bottom:0!important}
+  html body main.main>.rqgrid>section.rqlist>.rqtop{position:relative!important;top:auto!important;flex:none!important}
+  html body main.main>.rqgrid>section.rqlist>.rqitems{flex:1 1 0%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:4px 0 12px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 18%,transparent) transparent}
+}

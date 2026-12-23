@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{var _t=null;try{_t=sessionStorage.getItem('orby-theme-tab')}catch(e){}if(!_t){var _m=/(?:^|;)orby-theme=(dark|light|system)/.exec(window.name||'');if(_m)_t=_m[1]}if(!_t){try{_t=localStorage.getItem('orby-theme-pref')}catch(e){}}if(_t==='dark'||(_t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('pre-dark')}catch(e){}</script>
+<style>html.pre-dark,html.pre-dark body{background:#1F2126}html.pre-dark body{visibility:hidden;animation:orbyshow 0s 1s forwards}@keyframes orbyshow{to{visibility:visible}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ORBY Ops · Overview</title>
+<meta name="description" content="ORBY Ops operations dashboard (sample workspace).">
+<link rel="icon" type="image/png" href="../assets/img/orby-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<!-- orby-type-scale-v1 -->
+</head>
+<body>
+<div data-dc-tpl="4" class="orby  " style="--accent: #4F1E96; --accent-text: #4F1E96; --accent-soft: rgba(79,30,150,.09); --accent-glow: rgba(79,30,150,.32); --accent-grad: linear-gradient(150deg,#5a2c9c,#4F1E96);"><header data-dc-tpl="5" class="top" style="height: 80px; padding: 0px 32px 0px 36px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 var(--hi); position: relative; z-index: 35;">
+  <a data-dc-tpl="6" href="#" aria-label="ORBY Ops home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex: 0 0 auto;">
+    <img data-dc-tpl="7" src="../assets/img/orby-logo.png" alt="ORBY" style="height: 24px; width: auto; display: block;">
+    <span data-dc-tpl="8" style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: var(--mute); padding-top: 4px;">OPS</span>
+  </a>
+  <span data-dc-tpl="9" class="hide-l" style="width: 1px; height: 28px; background: var(--line); flex: 0 0 auto;"></span>
+  <div data-dc-tpl="10" class="hide-l" style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; text-align: left; min-height: 44px;">
+    <span data-dc-tpl="11" style="width: 32px; height: 32px; border-radius: 10px; background: var(--accent-grad); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 12.5px; font-weight: 700;">EA</span>
+    <span data-dc-tpl="12" style="display: flex; flex-direction: column;"><span data-dc-tpl="13" style="font-size: 14px; font-weight: 600;">Example Air</span><span data-dc-tpl="14" style="font-size: 12.5px; color: var(--mute);">Charter · Demo</span></span>
+  </div>
+  <div data-dc-tpl="15" style="flex: 1 1 0%; display: flex; justify-content: center; min-width: 0px;">
+    <div data-dc-tpl="16" class="hide-m" style="position: relative; width: 100%; min-width: 200px; max-width: 480px;"><label data-dc-tpl="17" class="fx" style="width: 100%; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0px 16px; border-radius: 14px; color: var(--mute);">
+      <svg data-dc-tpl="18" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle data-dc-tpl="19" cx="11" cy="11" r="6.5"></circle><path data-dc-tpl="20" d="M20 20l-4-4"></path></svg>
+      <input data-dc-tpl="21" type="search" data-search="1" placeholder="Search flights, aircraft, crew, requests…" aria-label="Search flights, aircraft, crew and requests" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: transparent; outline: none; font-size: 14.5px; color: var(--ink);">
+      <span data-dc-tpl="22" class="kbdk">Ctrl K</span>
+    </label><div data-dc-tpl="23" class="sres" data-sres="1" hidden=""></div></div>
+  </div>
+  <div data-dc-tpl="24" class="hact">
+    <button data-dc-tpl="25" class="cta-soft hide-t" data-askbtn="1" aria-expanded="true" title="Ask about your trips, crew, aircraft and money"><svg data-dc-tpl="26" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="27" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg>Ask ORBY</button>
+    <span data-dc-tpl="28" class="hsep hide-t" aria-hidden="true"></span>
+    <button data-dc-tpl="29" class="ib" data-helpbtn="1" aria-label="Help and support" aria-expanded="true" title="Help and support"><svg data-dc-tpl="30" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="31" d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.6M12 17v.4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg></button>
+    <div data-dc-tpl="32" class="npwrap">
+    <button data-dc-tpl="33" class="ib" data-nbtn="1" aria-expanded="true" aria-label="Notifications, 12 new" title="Notifications"><svg data-dc-tpl="34" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="35" d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span data-dc-tpl="36" class="ibdg">12</span></button>
+      
+      <div data-dc-tpl="38" class="npop" data-npanel="1" role="dialog" aria-label="Notifications" hidden>
+        <div data-dc-tpl="39" class="nhead"><div data-dc-tpl="40" style="display: flex; align-items: center; gap: 10px;"><h2 data-dc-tpl="41" style="margin: 0px; font-size: 16px; font-weight: 600;">Notifications</h2><span data-dc-tpl="42" class="ncount" data-ncount="1">12 new</span></div><button data-dc-tpl="43" class="link nmark" data-nmark="1">Mark all as read</button></div>
+        <div data-dc-tpl="44" class="ntabs" role="tablist" aria-label="Filter notifications"><button data-dc-tpl="45" role="tab" aria-selected="true" data-nf="all">All</button><button data-dc-tpl="46" role="tab" aria-selected="false" data-nf="unread">Unread</button><button data-dc-tpl="47" role="tab" aria-selected="false" data-nf="crit">Critical</button></div>
+        <ul data-dc-tpl="48" class="nlist" data-nlist="1"><li data-dc-tpl="49" class="ngrp" data-ngrp="Today">Today</li><li data-dc-tpl="50" class="nli" data-nid="n1" data-crit="1" data-grp="Today"><a data-dc-tpl="51" href="#" class="ni unread crit" data-go="overview#flight-0815"><span data-dc-tpl="52" class="nic c-crit"><svg data-dc-tpl="53" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="54" d="M12 9v4M12 17v.4M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span><span data-dc-tpl="55" class="nb"><span data-dc-tpl="56" class="nt">OPF → TEB blocked · N555EX</span><span data-dc-tpl="57" class="nx">Crew not assigned: no Falcon 50 crew is free for the 08:15 UTC departure.</span><span data-dc-tpl="58" class="nm">Operations · 12 min ago</span></span><span data-dc-tpl="59" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="60" class="nread" data-nread="n1" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="61" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="62" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="63" class="nli" data-nid="n2" data-crit="1" data-grp="Today"><a data-dc-tpl="64" href="#" class="ni unread crit" data-go="overview#flight-1440"><span data-dc-tpl="65" class="nic c-crit"><svg data-dc-tpl="66" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="67" d="M12 9v4M12 17v.4M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span><span data-dc-tpl="68" class="nb"><span data-dc-tpl="69" class="nt">LAX → SFO blocked · N88TL</span><span data-dc-tpl="70" class="nx">Crew qualifications: Sofia Lindqvist not vetted (TSA renewal pending).</span><span data-dc-tpl="71" class="nm">Operations · 28 min ago</span></span><span data-dc-tpl="72" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="73" class="nread" data-nread="n2" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="74" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="75" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="76" class="nli" data-nid="n3" data-crit="" data-grp="Today"><a data-dc-tpl="77" href="#" class="ni unread" data-go="overview#crew-hale"><span data-dc-tpl="78" class="nic c-crew"><svg data-dc-tpl="79" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="80" d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.4M15.5 3.6a3.5 3.5 0 0 1 0 6.8"></path></svg></span><span data-dc-tpl="81" class="nb"><span data-dc-tpl="82" class="nt">Marcus Hale would reach 16.0 h</span><span data-dc-tpl="83" class="nx">Company duty limit (GOM 14 h) on TEB → MIA. The 17:20 UTC departure is held.</span><span data-dc-tpl="84" class="nm">Crew · 41 min ago</span></span><span data-dc-tpl="85" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="86" class="nread" data-nread="n3" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="87" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="88" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="89" class="nli" data-nid="n4" data-crit="" data-grp="Today"><a data-dc-tpl="90" href="#" class="ni unread" data-go="requests#teb-vny"><span data-dc-tpl="91" class="nic c-req"><svg data-dc-tpl="92" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="93" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="94" class="nb"><span data-dc-tpl="95" class="nt">New request · TEB → VNY</span><span data-dc-tpl="96" class="nx">Ethan Caldwell · ORBY app · 6 pax · Wed, Nov 11. All checks pass.</span><span data-dc-tpl="97" class="nm">Requests · 1 h ago</span></span><span data-dc-tpl="98" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="99" class="nread" data-nread="n4" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="100" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="101" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="102" class="nli" data-nid="n5" data-crit="" data-grp="Today"><a data-dc-tpl="103" href="#" class="ni unread" data-go="requests#dal-sjd"><span data-dc-tpl="104" class="nic c-req"><svg data-dc-tpl="105" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="106" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="107" class="nb"><span data-dc-tpl="108" class="nt">New request · DAL → SJD → DAL</span><span data-dc-tpl="109" class="nx">Hartwell Capital · Direct · 5 pax. 3 checks need attention.</span><span data-dc-tpl="110" class="nm">Requests · 2 h ago</span></span><span data-dc-tpl="111" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="112" class="nread" data-nread="n5" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="113" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="114" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="115" class="nli" data-nid="n6" data-crit="" data-grp="Today"><a data-dc-tpl="116" href="#" class="ni unread" data-go="requests#opf-teb"><span data-dc-tpl="117" class="nic c-req"><svg data-dc-tpl="118" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="119" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="120" class="nb"><span data-dc-tpl="121" class="nt">Quote v2 not opened yet · OPF → TEB</span><span data-dc-tpl="122" class="nx">Skyline Brokers. The hold on N10QR ends Sat, Nov 7 · 22:00 UTC.</span><span data-dc-tpl="123" class="nm">Requests · 3 h ago</span></span><span data-dc-tpl="124" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="125" class="nread" data-nread="n6" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="126" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="127" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="128" class="nli" data-nid="n7" data-crit="" data-grp="Today"><a data-dc-tpl="129" href="#" class="ni unread" data-soon="Messages"><span data-dc-tpl="130" class="nic c-msg"><svg data-dc-tpl="131" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="132" d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span data-dc-tpl="133" class="nb"><span data-dc-tpl="134" class="nt">AI draft ready</span><span data-dc-tpl="135" class="nx">Danish has provided a receipt for the wire payment.</span><span data-dc-tpl="136" class="nm">Messages · 3 h ago</span></span><span data-dc-tpl="137" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="138" class="nread" data-nread="n7" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="139" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="140" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="141" class="nli" data-nid="n8" data-crit="" data-grp="Today"><a data-dc-tpl="142" href="#" class="ni unread" data-go="overview#att-flags"><span data-dc-tpl="143" class="nic c-flag"><svg data-dc-tpl="144" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="145" d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></span><span data-dc-tpl="146" class="nb"><span data-dc-tpl="147" class="nt">2 flags from ORBY need an answer</span><span data-dc-tpl="148" class="nx">Legality sync is older than the staleness window, and an unanswered catering change.</span><span data-dc-tpl="149" class="nm">ORBY flags · 5 h ago</span></span><span data-dc-tpl="150" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="151" class="nread" data-nread="n8" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="152" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="153" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="154" class="ngrp" data-ngrp="Earlier">Earlier</li><li data-dc-tpl="155" class="nli" data-nid="n9" data-crit="" data-grp="Earlier"><a data-dc-tpl="156" href="#" class="ni unread" data-go="overview#fleet-N10QR"><span data-dc-tpl="157" class="nic c-mx"><svg data-dc-tpl="158" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="159" d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg></span><span data-dc-tpl="160" class="nb"><span data-dc-tpl="161" class="nt">N10QR returned to service</span><span data-dc-tpl="162" class="nx">Tire squawk corrected Nov 5 · RTS Ray Dunn, A&amp;P.</span><span data-dc-tpl="163" class="nm">Maintenance · Yesterday</span></span><span data-dc-tpl="164" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="165" class="nread" data-nread="n9" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="166" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="167" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="168" class="nli" data-nid="n10" data-crit="" data-grp="Earlier"><a data-dc-tpl="169" href="#" class="ni unread" data-soon="Wallet"><span data-dc-tpl="170" class="nic c-wallet"><svg data-dc-tpl="171" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="172" d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 7l12-4 1 4M16.5 13.5h.01"></path></svg></span><span data-dc-tpl="173" class="nb"><span data-dc-tpl="174" class="nt">4 payouts ready to claim</span><span data-dc-tpl="175" class="nx">Flights landed and client payments cleared.</span><span data-dc-tpl="176" class="nm">Wallet · Yesterday</span></span><span data-dc-tpl="177" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="178" class="nread" data-nread="n10" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="179" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="180" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="181" class="nli" data-nid="n11" data-crit="" data-grp="Earlier"><a data-dc-tpl="182" href="#" class="ni unread" data-soon="Damage"><span data-dc-tpl="183" class="nic c-dmg"><svg data-dc-tpl="184" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="185" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM12 8v4M12 15.5v.4"></path></svg></span><span data-dc-tpl="186" class="nb"><span data-dc-tpl="187" class="nt">1 damage report to review</span><span data-dc-tpl="188" class="nx">Reported by crew. Maintenance decides whether it affects airworthiness.</span><span data-dc-tpl="189" class="nm">Damage · Yesterday</span></span><span data-dc-tpl="190" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="191" class="nread" data-nread="n11" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="192" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="193" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="194" class="nli" data-nid="n12" data-crit="" data-grp="Earlier"><a data-dc-tpl="195" href="#" class="ni unread" data-go="requests#sfo-las"><span data-dc-tpl="196" class="nic c-req"><svg data-dc-tpl="197" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="198" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="199" class="nb"><span data-dc-tpl="200" class="nt">Booking confirmed · SFO → LAS</span><span data-dc-tpl="201" class="nx">Rafael Ortiz · instant book · payment captured.</span><span data-dc-tpl="202" class="nm">Requests · Nov 5</span></span><span data-dc-tpl="203" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="204" class="nread" data-nread="n12" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="205" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="206" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li></ul>
+        <div data-dc-tpl="207" class="nempty" data-nempty="1" hidden=""><span data-dc-tpl="208" class="nic c-ok"><svg data-dc-tpl="209" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="210" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><b data-dc-tpl="211">You're all caught up</b><span data-dc-tpl="212">New alerts, requests and messages appear here.</span></div>
+        <div data-dc-tpl="213" class="nfoot"><a data-dc-tpl="214" href="#" data-soon="Settings">Notification settings</a><span data-dc-tpl="215">Critical alerts also go to your mobile by text, then a call.</span></div>
+      </div>
+      
+    </div>
+    <div data-dc-tpl="216" class="pwrap">
+      <button data-dc-tpl="217" class="prof" data-prof="1" aria-haspopup="menu" aria-expanded="true" aria-label="Morgan Ellery, account menu">
+        <span data-dc-tpl="218" class="av">ME</span>
+        <span data-dc-tpl="219" class="hide-t" style="display: flex; flex-direction: column; text-align: left;"><span data-dc-tpl="220" style="font-size: 14px; font-weight: 600; color: var(--ink);">Morgan Ellery</span><span data-dc-tpl="221" style="font-size: 12.5px; color: var(--mute);">Operations · Example Air</span></span>
+        <svg data-dc-tpl="222" class="pchev hide-t" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="223" d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      
+      <div data-dc-tpl="225" class="pscrim" data-pscrim="1"></div>
+      <div data-dc-tpl="226" class="pmenu" data-pmenu="1" role="menu" aria-label="Account" hidden>
+        <div data-dc-tpl="227" class="phead"><span data-dc-tpl="228" class="av lg">ME</span><span data-dc-tpl="229" style="display: flex; flex-direction: column; min-width: 0px;"><span data-dc-tpl="230" style="font-size: 14.5px; font-weight: 600; color: var(--ink);">Morgan Ellery</span><span data-dc-tpl="231" style="font-size: 13px; color: var(--mute);">Operations · Example Air</span></span></div>
+        <div data-dc-tpl="232" class="pgrp">
+          <a href="#" class="mi" role="menuitem" data-acct="profile"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20v-1.5A3.5 3.5 0 0 0 15.5 15h-7A3.5 3.5 0 0 0 5 18.5V20M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>Profile</a>
+          <a data-dc-tpl="233" href="#" class="mi" role="menuitem"><svg data-dc-tpl="234" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="235" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Settings</a>
+          <a data-dc-tpl="236" href="#" class="mi" role="menuitem"><svg data-dc-tpl="237" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="238" d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.4M15.5 3.6a3.5 3.5 0 0 1 0 6.8"></path></svg>Team and roles</a>
+          <button data-dc-tpl="239" class="mi" data-theme="1" role="menuitemcheckbox" aria-checked="false"><svg data-dc-tpl="240" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="241" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-dc-tpl="242" style="flex: 1 1 0%; text-align: left;">Dark mode</span><span data-dc-tpl="243" class="msw " aria-hidden="true"><b data-dc-tpl="244"></b></span></button>
+        </div>
+        <div data-dc-tpl="245" class="pgrp">
+          <a data-dc-tpl="246" href="Login.dc.html" class="mi" role="menuitem" data-signout="1"><svg data-dc-tpl="247" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="248" d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"></path></svg>Sign out</a>
+        </div>
+      </div>
+      
+    </div>
+  </div></header><div data-dc-tpl="250" class="hscrim" data-hscrim="1" hidden></div><aside data-dc-tpl="251" class="help" data-help="1" role="dialog" aria-modal="true" aria-labelledby="help-h" hidden>
+  <div data-dc-tpl="252" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px 14px;">
+    <div data-dc-tpl="253" style="display: flex; flex-direction: column; gap: 3px;">
+      <h2 data-dc-tpl="254" id="help-h" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Help and support</h2>
+      <span data-dc-tpl="255" style="font-size: 13.5px; color: var(--mute);">Answers for this page, how-tos and the ORBY team</span>
+    </div>
+    <button data-dc-tpl="256" class="btn" data-hclose="1" aria-label="Close help" style="width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: var(--ink2); background: transparent;"><svg data-dc-tpl="257" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="258" d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div data-dc-tpl="259" class="hbody">
+    <label data-dc-tpl="260" class="fx" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0px 14px; border-radius: 12px; color: var(--mute);"><svg data-dc-tpl="261" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="262" d="M20 20l-4-4M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z"></path></svg><input data-dc-tpl="263" type="search" data-hq="1" placeholder="Search help" aria-label="Search help" style="flex: 1 1 0%; min-width: 0px; border: 0px; outline: none; background: transparent; font-size: 14px; color: var(--ink);"></label>
+    <p data-dc-tpl="264" style="margin: 0px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); font-size: 13.5px; line-height: 1.55; color: var(--ink2);"><b data-dc-tpl="265" style="font-weight: 600; color: var(--ink);">Help explains how ORBY Ops works.</b> For questions about your own trips, crew, aircraft or money, use Ask ORBY in the top bar.</p>
+    <section data-dc-tpl="266" data-hsec="1" style="display: flex; flex-direction: column; gap: 8px;">
+      <span data-dc-tpl="267" class="hk">On this page · <span class="sc-interp">Overview</span></span>
+      <details data-dc-tpl="269" class="hq"><summary data-dc-tpl="270"><span class="sc-interp">What needs my attention first?</span></summary><p data-dc-tpl="271"><span class="sc-interp">Needs your attention lists blocked flights, unread client messages and open ORBY flags, most urgent first. Review opens the item; nothing changes until you act on it.</span></p></details><details data-dc-tpl="269" class="hq"><summary data-dc-tpl="270"><span class="sc-interp">Why is a flight blocked?</span></summary><p data-dc-tpl="271"><span class="sc-interp">A flight stays blocked while any release check is open, such as crew not assigned or a duty limit reached. Open the flight in Compliance to see the failing check. Release unlocks only when every check passes.</span></p></details><details data-dc-tpl="269" class="hq"><summary data-dc-tpl="270"><span class="sc-interp">How do Flags from ORBY work?</span></summary><p data-dc-tpl="271"><span class="sc-interp">ORBY reviews listings, records and payments and sometimes asks you to confirm something. Answer each flag; ORBY reviews your answer and resolves it.</span></p></details><details data-dc-tpl="269" class="hq"><summary data-dc-tpl="270"><span class="sc-interp">What does Revenue, last 30 days include?</span></summary><p data-dc-tpl="271"><span class="sc-interp">The charter price before tax for flights in the last 30 days. Federal excise tax, segment fees and the ORBY operator fee are not included; Finance shows the full breakdown.</span></p></details><details data-dc-tpl="269" class="hq"><summary data-dc-tpl="270"><span class="sc-interp">Who sets an aircraft’s status?</span></summary><p data-dc-tpl="271"><span class="sc-interp">Maintenance does: open squawks, MEL deferrals and items due set Ready, Attention or Grounded. Ops can add a hold, but only a return to service clears a grounding.</span></p></details>
+    </section>
+    <section data-dc-tpl="272" data-hsec="1" style="display: flex; flex-direction: column; gap: 8px;">
+      <span data-dc-tpl="273" class="hk">Common tasks</span>
+      <details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Release a flight</span></summary><p data-dc-tpl="277"><span class="sc-interp">In Compliance, pick the flight in the release queue, assign crew and clear each check. Release unlocks only when every check passes; the PIC then accepts in the crew app.</span></p></details><details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Approve an AI draft reply</span></summary><p data-dc-tpl="277"><span class="sc-interp">In Messages, filter AI drafts, read or edit the draft, then Approve and send. Discard removes it. Nothing reaches a client without your approval.</span></p></details><details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Claim a payout</span></summary><p data-dc-tpl="277"><span class="sc-interp">In Wallet, a flight becomes claimable once it has landed and the client’s payment has cleared. Select it and claim; the ORBY operator fee is already deducted.</span></p></details><details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Invite a teammate</span></summary><p data-dc-tpl="277"><span class="sc-interp">Settings, Team and roles, Invite teammate. What a person can do comes from their role.</span></p></details>
+    </section>
+    <span data-dc-tpl="278" data-hnone="1" style="display: none; font-size: 13.5px; color: var(--mute);">No help topics match. Ask ORBY answers questions about your own trips, crew and money, or write to the ORBY team below.</span>
+    <section data-dc-tpl="279" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; background: var(--surf); box-shadow: 0 0 0 1px var(--line);">
+      <div data-dc-tpl="280" style="display: flex; flex-direction: column; gap: 4px;">
+        <span data-dc-tpl="281" style="font-size: 15.5px; font-weight: 600;">Contact ORBY support</span>
+        <span data-dc-tpl="282" style="font-size: 13.5px; color: var(--ink2); line-height: 1.55;">For billing, your ORBY agreement, integrations or something that isn't working.</span>
+      </div>
+      <div data-dc-tpl="283" data-hform="1" style="display: flex; flex-direction: column; gap: 10px;">
+        <select data-dc-tpl="284" class="hfield" data-htopic="1" aria-label="Topic"><option data-dc-tpl="285">Something isn't working</option><option data-dc-tpl="286">Bookings and payments</option><option data-dc-tpl="287">Billing and my ORBY agreement</option><option data-dc-tpl="288">Integrations</option><option data-dc-tpl="289">Account and access</option></select>
+        <textarea data-dc-tpl="290" class="hfield" data-hmsg="1" rows="4" aria-label="Your message" placeholder="What happened, and what did you expect?" style="resize: vertical; min-height: 96px;"></textarea>
+        <label data-dc-tpl="291" style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink2);"><input data-dc-tpl="292" type="checkbox" class="ckb" data-hctx="1" checked="">Include this page and workspace details</label>
+        <span data-dc-tpl="293" data-herr="1" style="display: none; font-size: 13.5px; color: var(--alert);">Write a short message first.</span>
+        <button data-dc-tpl="294" class="cta sm" data-hsend="1" style="align-self: flex-start;"><svg data-dc-tpl="295" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="296" d="M4 12l16-8-6 16-2-7z"></path></svg>Send to ORBY support</button>
+      </div>
+      <div data-dc-tpl="297" data-hok="1" style="display: none; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--okbg); color: var(--ok); font-size: 13.5px; line-height: 1.5;"><svg data-dc-tpl="298" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="299" d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-dc-tpl="300"><b data-dc-tpl="301" style="font-weight: 600;">Message ready for ORBY support.</b> <span data-dc-tpl="302" style="color: var(--ink2);">Sample workspace: nothing was sent.</span></span></div>
+    </section>
+    <div data-dc-tpl="303" style="padding: 12px 14px; border-radius: 14px; background: var(--alertbg); font-size: 13.5px; line-height: 1.55; color: var(--ink);"><b data-dc-tpl="304" style="font-weight: 600;">Safety or operational emergency?</b> Follow your GOM and contact your Director of Operations. ORBY support can't release, ground or dispatch aircraft.</div>
+    <div data-dc-tpl="305" style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--mute);"><span data-dc-tpl="306"><span data-dc-tpl="307" class="kbd">Ctrl</span> <span data-dc-tpl="308" class="kbd">K</span> Search</span><span data-dc-tpl="309"><span data-dc-tpl="310" class="kbd">Esc</span> Close panels</span></div>
+  </div></aside><div data-dc-tpl="312" class="hscrim" data-ascrim="1" hidden></div><aside data-dc-tpl="313" class="help ask" data-ask="1" role="dialog" aria-modal="true" aria-labelledby="ask-h" hidden>
+  <div data-dc-tpl="314" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px 14px;">
+    <div data-dc-tpl="315" style="display: flex; align-items: center; gap: 12px;">
+      <span data-dc-tpl="316" class="aspark"><svg data-dc-tpl="317" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="318" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg></span>
+      <div data-dc-tpl="319" style="display: flex; flex-direction: column; gap: 3px;"><h2 data-dc-tpl="320" id="ask-h" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Ask ORBY</h2><span data-dc-tpl="321" style="font-size: 13.5px; color: var(--mute);">Answers from your trips, crew, aircraft and money</span></div>
+    </div>
+    <button data-dc-tpl="322" class="btn" data-aclose="1" aria-label="Close Ask ORBY" style="width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: var(--ink2); background: transparent;"><svg data-dc-tpl="323" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="324" d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div data-dc-tpl="325" class="hbody athread" data-athread="1" aria-live="polite">
+    <div data-dc-tpl="326" class="aintro" data-aintro="1">
+      <p data-dc-tpl="327" style="margin: 0px; font-size: 14.5px; line-height: 1.6; color: var(--ink2);">Ask about today's operation. ORBY answers from your workspace and links to the source. It never changes anything on its own.</p>
+      <div data-dc-tpl="328" class="achips"><button data-dc-tpl="329" class="achip" data-aq="blocked">Which flights are blocked today?</button><button data-dc-tpl="330" class="achip" data-aq="duty">Who is close to a duty limit?</button><button data-dc-tpl="331" class="achip" data-aq="quotes">Which quotes are waiting on clients?</button><button data-dc-tpl="332" class="achip" data-aq="revenue">How did revenue do in the last 30 days?</button></div>
+    </div>
+  </div>
+  <form data-dc-tpl="333" class="acomp" data-aform="1">
+    <span data-dc-tpl="334" class="fld fx" style="flex: 1 1 0%; height: 48px; border-radius: 14px;"><input data-dc-tpl="335" data-ain="1" type="text" placeholder="Ask about flights, crew, quotes…" aria-label="Ask ORBY a question" style="flex: 1 1 0%; min-width: 0px; border: 0px; outline: none; background: transparent; padding: 0px 14px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14.5px; color: var(--ink);"></span>
+    <button data-dc-tpl="336" type="submit" class="cta sm" data-asend="1" aria-label="Send question" style="width: 48px; height: 48px; padding: 0px; justify-content: center;"><svg data-dc-tpl="337" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="338" d="M4 12l16-8-6 16-2-7z"></path></svg></button>
+  </form>
+  <span data-dc-tpl="339" style="padding: 0px 24px 18px; font-size: 12.5px; color: var(--mute);">Sample workspace: answers use sample data.</span></aside><div data-dc-tpl="340" style="display: flex; align-items: flex-start;"><div data-dc-tpl="341" class="railbox">
+  <button data-dc-tpl="343" data-scrim="1" class="scrim" aria-label="Close menu"></button>
+  <aside data-dc-tpl="344" data-panel="1" class="panel" aria-label="Sidebar" style="z-index: 30;">
+    <button data-dc-tpl="345" data-tgl="1" class="btn tgl" aria-label="Expand menu" aria-expanded="false" style="width: 44px; height: 44px; margin: 0px 3px 10px; border-radius: 14px; background: transparent; display: grid; place-items: center; color: var(--mute);">
+      <svg data-dc-tpl="346" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="347" d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg>
+    </button>
+    <nav data-dc-tpl="348" aria-label="Main" style="display: flex; flex-direction: column; gap: 2px;">
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Operations</span></b></div>
+        
+          <a data-dc-tpl="353" href="#" data-nav="Overview" class="nav on" aria-current="page" aria-label="Overview">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Overview</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Overview</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../requests/index.html" data-nav="Requests" class="nav " aria-current="false" aria-label="Requests, 3 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Requests</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">3</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Requests · 3</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../messages/index.html" data-nav="Messages" class="nav " aria-current="false" aria-label="Messages, 5 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 5h16v11H9l-5 4z"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Messages</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">5</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Messages · 5</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../schedule/index.html" data-nav="Schedule" class="nav " aria-current="false" aria-label="Schedule">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Schedule</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Schedule</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../fleet/index.html" data-nav="Fleet" class="nav " aria-current="false" aria-label="Fleet">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 14l7-2V6a2 2 0 0 1 4 0v6l7 2v2l-7-1v4l2 1.5V22l-4-1-4 1v-1.5L10 19v-4l-7 1z"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Fleet</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Fleet</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../crew/index.html" data-nav="Crew" class="nav " aria-current="false" aria-label="Crew">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Crew</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Crew</span></span>
+          </a>
+        
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Safety &amp; maintenance</span></b></div>
+        
+          <a data-dc-tpl="353" href="../compliance/index.html" data-nav="Compliance" class="nav " aria-current="false" aria-label="Compliance">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Compliance</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Compliance</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../logbooks/index.html" data-nav="Logbooks" class="nav " aria-current="false" aria-label="Logbooks">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Logbooks</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Logbooks</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../maintenance/index.html" data-nav="Maintenance" class="nav " aria-current="false" aria-label="Maintenance">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M14.5 5.5a4 4 0 0 0-5.3 5.3L4 16l4 4 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.7-.7-.7-2.7z"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Maintenance</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Maintenance</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../damage/index.html" data-nav="Damage" class="nav " aria-current="false" aria-label="Damage, 1 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 4l9 16H3zM12 10v4M12 17v.5"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Damage</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">1</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Damage · 1</span></span>
+          </a>
+        
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Finance</span></b></div>
+        
+          <a data-dc-tpl="353" href="../finance/index.html" data-nav="Finance" class="nav " aria-current="false" aria-label="Finance">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2.2 0 3 6 1.6 6 4.6 0 1.4-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v1.5M12 16.5V18"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Finance</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Finance</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../wallet/index.html" data-nav="Wallet" class="nav " aria-current="false" aria-label="Wallet, 4 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 7h15v12H4zM4 7l11-3v3M15 13h2"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Wallet</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">4</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Wallet · 4</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../incidentals/index.html" data-nav="Incidentals" class="nav " aria-current="false" aria-label="Incidentals, 1 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Incidentals</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">1</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Incidentals · 1</span></span>
+          </a>
+        
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Business</span></b></div>
+        
+          <a data-dc-tpl="353" href="../clients/index.html" class="nav " aria-current="false" aria-label="Clients">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5c1.6.7 2.6 2.6 3 5.5"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Clients</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Clients</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../pricing/index.html" class="nav " aria-current="false" aria-label="Pricing">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 12V4h8l9 9-8 8zM7.5 8.5h.01"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Pricing</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Pricing</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../empty-legs/index.html" class="nav " aria-current="false" aria-label="Empty legs, 3 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 20h18M5 14l3-1 3-5 2-.5-1 4 4-1.5 3-3 2 .5-2 4-11 4.5z"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Empty legs</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">3</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Empty legs · 3</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../billing/index.html" class="nav " aria-current="false" aria-label="ORBY billing">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 6h18v12H3zM3 10h18M7 15h4"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">ORBY billing</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">ORBY billing</span></span>
+          </a>
+        
+      
+    </nav>
+  </aside></div><main data-dc-tpl="363" class="main" style="flex: 1 1 0%; min-width: 0px; padding: 44px 40px 80px 28px; display: flex; flex-direction: column; gap: 36px;">
+
+  <header data-dc-tpl="364" class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px;">
+    <div data-dc-tpl="365" style="display: flex; flex-direction: column; gap: 10px; min-width: 0px;">
+      <h1 data-dc-tpl="366" class="h1" style="margin: 0px; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em;">Overview</h1>
+      <p data-dc-tpl="367" style="margin: 0px; font-size: 16px; color: var(--ink2); line-height: 1.55;">Good morning, Morgan. 7 flights today, 6 of 9 aircraft ready, 4 crew alerts need action.</p>
+    </div>
+    <div data-dc-tpl="368" style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--mute); white-space: nowrap;">Fri, Nov 6, 2026<span data-dc-tpl="369" aria-hidden="true">·</span><span data-dc-tpl="370" style="display: inline-flex; align-items: center; gap: 7px;"><span data-dc-tpl="371" style="width: 7px; height: 7px; border-radius: 999px; background: var(--ok);"></span>Updated 07:55 UTC</span></div>
+  </header>
+
+  
+  <section data-dc-tpl="372" class="card rv" aria-labelledby="att-h" style="animation-delay: 0.04s; padding: 26px 0px 6px;">
+    <div data-dc-tpl="373" style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0px 28px 18px;">
+      <h2 data-dc-tpl="374" id="att-h" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Needs your attention</h2>
+      <span data-dc-tpl="375" style="font-size: 13.5px; color: var(--mute);">Most urgent first</span>
+    </div>
+    <div data-dc-tpl="376" class="att">
+      <span data-dc-tpl="377" class="ai" style="background: var(--alertbg); color: var(--alert);"><svg data-dc-tpl="378" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="379" d="M12 4l9 16H3zM12 10v4M12 17v.5"></path></svg></span>
+      <span data-dc-tpl="380" class="at"><b data-dc-tpl="381" style="color: var(--alert);">4 critical alerts</b><span data-dc-tpl="382">Blocked flights · OPF → TEB, N555EX at 08:15 UTC, and 3 more</span></span>
+      <a data-dc-tpl="383" href="#flights" class="cta dng sm">Review</a>
+    </div>
+    <div data-dc-tpl="384" class="att">
+      <span data-dc-tpl="385" class="ai" style="background: var(--warnbg); color: var(--warn);"><svg data-dc-tpl="386" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path data-dc-tpl="387" d="M4 5h16v11H9l-5 4z"></path></svg></span>
+      <span data-dc-tpl="388" class="at"><b data-dc-tpl="389">5 unread messages</b><span data-dc-tpl="390">AI draft ready: Danish has provided a receipt for the wire payment.</span></span>
+      <a data-dc-tpl="391" href="#" class="cta-soft sm">Review</a>
+    </div>
+    <div data-dc-tpl="392" class="att">
+      <span data-dc-tpl="393" class="ai" style="background: var(--accent-soft); color: var(--accent-text);"><svg data-dc-tpl="394" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="395" d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></span>
+      <span data-dc-tpl="396" class="at"><b data-dc-tpl="397" data-fcount="1"><span class="sc-interp">2 flags from ORBY need an answer</span></b><span data-dc-tpl="398">ORBY reviews listings, records and payments. Answer each flag; ORBY resolves it.</span></span>
+      <button data-dc-tpl="399" data-flagtgl="1" class="btn ghost" aria-expanded="false"><span class="sc-interp">Answer</span></button>
+    </div>
+    
+      <div data-dc-tpl="401" data-flagpanel="1" class="fpanel">
+        
+          <div data-dc-tpl="403" class="flag" data-flag="f1">
+            <div data-dc-tpl="404" style="display: flex; flex-direction: column; gap: 8px; min-width: 0px;">
+              <div data-dc-tpl="405" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.5px; color: var(--mute);">
+                <span data-dc-tpl="406" data-fchip="1" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-weight: 600; background: var(--okbg); color: var(--ok);"><span data-dc-tpl="407" data-fchiptext="1"><span class="sc-interp">Answered · ORBY reviewing</span></span></span>
+                <span data-dc-tpl="408"><span class="sc-interp">bookings</span> · raised <span class="sc-interp">Nov 5 · 21:18 UTC</span></span>
+              </div>
+              <span data-dc-tpl="409" style="font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.5;"><span class="sc-interp">Cross-app check: please confirm the catering vendor</span></span>
+              <span data-dc-tpl="411" data-ans="1" style="font-size: 13.5px; color: var(--mute); line-height: 1.5;">Your answer (<span data-dc-tpl="412" data-ansat="1"><span class="sc-interp">Nov 6 · 06:15 UTC</span></span>): <span data-dc-tpl="413" data-anstext="1" style="color: var(--ink2);"><span class="sc-interp">Confirmed with the FBO’s catering vendor.</span></span></span>
+              
+                <div data-dc-tpl="415" data-comp="1" style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px;">
+                  <textarea data-dc-tpl="416" data-draft="1" aria-label="Your answer to ORBY" placeholder="Write your answer for ORBY…"></textarea>
+                  <div data-dc-tpl="417" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button data-dc-tpl="418" data-send="1" class="cta sm">Send to ORBY</button>
+                    <button data-dc-tpl="419" data-cancel="1" class="btn ghost">Cancel</button>
+                  </div>
+                </div>
+              
+            </div>
+            <button data-dc-tpl="420" data-answer="1" class="btn ghost"><span class="sc-interp">Answer again</span></button>
+          </div>
+        
+          <div data-dc-tpl="403" class="flag" data-flag="f2">
+            <div data-dc-tpl="404" style="display: flex; flex-direction: column; gap: 8px; min-width: 0px;">
+              <div data-dc-tpl="405" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.5px; color: var(--mute);">
+                <span data-dc-tpl="406" data-fchip="1" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-weight: 600; background: var(--warnbg); color: var(--warn);"><span data-dc-tpl="407" data-fchiptext="1"><span class="sc-interp">Flag</span></span></span>
+                <span data-dc-tpl="408"><span class="sc-interp">safety ops</span> · raised <span class="sc-interp">Nov 5 · 07:22 UTC</span></span>
+              </div>
+              <span data-dc-tpl="409" style="font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.5;"><span class="sc-interp">Follow-up: first officer’s legality sync is older than the staleness window</span></span>
+              <span data-dc-tpl="411" data-ans="1" style="font-size: 13.5px; color: var(--mute); line-height: 1.5;">Your answer (<span data-dc-tpl="412" data-ansat="1"><span class="sc-interp"></span></span>): <span data-dc-tpl="413" data-anstext="1" style="color: var(--ink2);"><span class="sc-interp"></span></span></span>
+              
+                <div data-dc-tpl="415" data-comp="1" style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px;">
+                  <textarea data-dc-tpl="416" data-draft="1" aria-label="Your answer to ORBY" placeholder="Write your answer for ORBY…"></textarea>
+                  <div data-dc-tpl="417" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button data-dc-tpl="418" data-send="1" class="cta sm">Send to ORBY</button>
+                    <button data-dc-tpl="419" data-cancel="1" class="btn ghost">Cancel</button>
+                  </div>
+                </div>
+              
+            </div>
+            <button data-dc-tpl="420" data-answer="1" class="btn cta-soft sm"><span class="sc-interp">Answer</span></button>
+          </div>
+        
+          <div data-dc-tpl="403" class="flag" data-flag="f3">
+            <div data-dc-tpl="404" style="display: flex; flex-direction: column; gap: 8px; min-width: 0px;">
+              <div data-dc-tpl="405" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.5px; color: var(--mute);">
+                <span data-dc-tpl="406" data-fchip="1" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-weight: 600; background: var(--warnbg); color: var(--warn);"><span data-dc-tpl="407" data-fchiptext="1"><span class="sc-interp">Flag</span></span></span>
+                <span data-dc-tpl="408"><span class="sc-interp">bookings</span> · raised <span class="sc-interp">Nov 5 · 04:52 UTC</span></span>
+              </div>
+              <span data-dc-tpl="409" style="font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.5;"><span class="sc-interp">Client asked twice for the catering change and the operator has not replied</span></span>
+              <span data-dc-tpl="411" data-ans="1" style="font-size: 13.5px; color: var(--mute); line-height: 1.5;">Your answer (<span data-dc-tpl="412" data-ansat="1"><span class="sc-interp"></span></span>): <span data-dc-tpl="413" data-anstext="1" style="color: var(--ink2);"><span class="sc-interp"></span></span></span>
+              
+                <div data-dc-tpl="415" data-comp="1" style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px;">
+                  <textarea data-dc-tpl="416" data-draft="1" aria-label="Your answer to ORBY" placeholder="Write your answer for ORBY…"></textarea>
+                  <div data-dc-tpl="417" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button data-dc-tpl="418" data-send="1" class="cta sm">Send to ORBY</button>
+                    <button data-dc-tpl="419" data-cancel="1" class="btn ghost">Cancel</button>
+                  </div>
+                </div>
+              
+            </div>
+            <button data-dc-tpl="420" data-answer="1" class="btn cta-soft sm"><span class="sc-interp">Answer</span></button>
+          </div>
+        
+      </div>
+    
+  </section>
+
+  
+  <section data-dc-tpl="421" class="g12" aria-label="Summary">
+    <a data-dc-tpl="422" href="#" class="card lift k3 rv" style="animation-delay: 0.05s; padding: 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 18px;">
+      <div data-dc-tpl="423" style="display: flex; align-items: center; justify-content: space-between;"><span data-dc-tpl="424" style="font-size: 14.5px; font-weight: 600; color: var(--ink2);">Flights today</span><span data-dc-tpl="425" style="width: 38px; height: 38px; border-radius: 12px; box-shadow: var(--press); display: grid; place-items: center; color: var(--accent-text);"><svg data-dc-tpl="426" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="427" d="M3 14l7-2V6a2 2 0 0 1 4 0v6l7 2v2l-7-1v4l2 1.5V22l-4-1-4 1v-1.5L10 19v-4l-7 1z"></path></svg></span></div>
+      <div data-dc-tpl="428" style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1;">7</div>
+      <div data-dc-tpl="429" style="display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 3px; box-shadow: var(--press);"><span data-dc-tpl="430" class="bar" style="flex: 1 1 0%; background: var(--accent-grad);"></span><span data-dc-tpl="431" class="bar" style="flex: 2 1 0%; background: var(--warn); opacity: 0.75;"></span><span data-dc-tpl="432" class="bar" style="flex: 4 1 0%; background: var(--alert); opacity: 0.8;"></span></div>
+      <div data-dc-tpl="433" style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--ink2);"><span data-dc-tpl="434" style="color: var(--accent-text); font-weight: 600;">1 boarding</span><span data-dc-tpl="435" style="color: var(--warn); font-weight: 600;">2 held</span><span data-dc-tpl="436" style="color: var(--alert); font-weight: 600;">4 blocked</span></div>
+      <div data-dc-tpl="437" class="kfoot"><span data-dc-tpl="438">6 held or blocked</span><span data-dc-tpl="439" class="go">Schedule <svg data-dc-tpl="440" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="441" d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+    </a>
+    <a data-dc-tpl="442" href="#" class="card lift k3 rv" style="animation-delay: 0.1s; padding: 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 18px;">
+      <div data-dc-tpl="443" style="display: flex; align-items: center; justify-content: space-between; gap: 14px;">
+        <div data-dc-tpl="444" style="display: flex; flex-direction: column; gap: 18px;">
+          <span data-dc-tpl="445" style="font-size: 14.5px; font-weight: 600; color: var(--ink2);">Aircraft ready</span>
+          <div data-dc-tpl="446" style="display: flex; align-items: baseline; gap: 6px;"><span data-dc-tpl="447" style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1;">6</span><span data-dc-tpl="448" style="font-size: 16px; color: var(--mute); white-space: nowrap;">of 9</span></div>
+          <span data-dc-tpl="449" style="font-size: 13.5px; color: var(--ink2);">2 attention · 1 grounded</span>
+        </div>
+        <svg data-dc-tpl="450" width="80" height="80" viewBox="0 0 76 76" role="img" aria-label="67 percent ready" style="flex: 0 0 auto;"><circle data-dc-tpl="451" cx="38" cy="38" r="30" fill="none" stroke-width="7" style="stroke: var(--line);"></circle><circle data-dc-tpl="452" cx="38" cy="38" r="30" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="126.3 188.5" transform="rotate(-90 38 38)" style="stroke: var(--ok);"></circle><text data-dc-tpl="453" x="38" y="43" text-anchor="middle" font-size="15" font-weight="600" style="fill: var(--ink);">67%</text></svg>
+      </div>
+      <div data-dc-tpl="454" class="kfoot"><span data-dc-tpl="455">of 9 total · 67%</span><span data-dc-tpl="456" class="go">Fleet <svg data-dc-tpl="457" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="458" d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+    </a>
+    <a data-dc-tpl="459" href="#" class="card lift k3 rv" style="animation-delay: 0.15s; padding: 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 18px;">
+      <div data-dc-tpl="460" style="display: flex; align-items: center; justify-content: space-between;"><span data-dc-tpl="461" style="font-size: 14.5px; font-weight: 600; color: var(--ink2);">Crew alerts</span><span data-dc-tpl="462" style="width: 38px; height: 38px; border-radius: 12px; box-shadow: var(--press); display: grid; place-items: center; color: var(--warn);"><svg data-dc-tpl="463" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="464" d="M12 4l9 16H3zM12 10v4M12 17v.5"></path></svg></span></div>
+      <div data-dc-tpl="465" style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1;">6</div>
+      <div data-dc-tpl="466" style="display: flex; gap: 8px; flex-wrap: wrap;"><span data-dc-tpl="467" style="padding: 5px 11px; border-radius: 999px; background: var(--warnbg); color: var(--warn); font-size: 13px; font-weight: 600;">4 require action</span><span data-dc-tpl="468" style="padding: 5px 11px; border-radius: 999px; box-shadow: var(--press); color: var(--ink2); font-size: 13px; font-weight: 600;">2 to watch</span></div>
+      <div data-dc-tpl="469" class="kfoot"><span data-dc-tpl="470">GOM and Part 135 limits</span><span data-dc-tpl="471" class="go">Crew <svg data-dc-tpl="472" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="473" d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+    </a>
+    <a data-dc-tpl="474" href="#" class="card lift k3 rv" style="animation-delay: 0.2s; padding: 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 18px;">
+      <div data-dc-tpl="475" style="display: flex; align-items: center; justify-content: space-between;"><span data-dc-tpl="476" style="font-size: 14.5px; font-weight: 600; color: var(--ink2);">Revenue, last 30 days</span><span data-dc-tpl="477" style="width: 38px; height: 38px; border-radius: 12px; box-shadow: var(--press); display: grid; place-items: center; color: var(--accent-text);"><svg data-dc-tpl="478" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="479" d="M4 20h16M7 16v-4M12 16V7M17 16v-6"></path></svg></span></div>
+      <div data-dc-tpl="480" style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1;">$573K</div>
+      <div data-dc-tpl="481" style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink2);"><span data-dc-tpl="482" style="display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px; background: var(--okbg); color: var(--ok); font-weight: 600;"><svg data-dc-tpl="483" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path data-dc-tpl="484" d="M6 15l6-6 6 6"></path></svg>61%</span>vs. prior 30 days</div>
+      <div data-dc-tpl="485" class="kfoot"><span data-dc-tpl="486">Charter price before tax</span><span data-dc-tpl="487" class="go">Finance <svg data-dc-tpl="488" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="489" d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+    </a>
+  </section>
+
+  
+  <section data-dc-tpl="490" class="g12">
+    <div data-dc-tpl="491" id="flights" class="card c7 rv pair" style="scroll-margin-top: 24px; animation-delay: 0.24s; padding: 28px 0px 0px; display: flex; flex-direction: column; min-width: 0px;">
+      <div data-dc-tpl="492" style="display: flex; flex-direction: column; gap: 5px; padding: 0px 28px 18px;">
+        <h2 data-dc-tpl="493" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Upcoming flights</h2>
+        <span data-dc-tpl="494" style="font-size: 13.5px; color: var(--mute);">Next 24 hours · UTC with local time</span>
+      </div>
+      <ol data-dc-tpl="495" class="pane" style="list-style: none; margin: 0px; padding: 0px; display: flex; flex-direction: column;">
+        
+          <li data-dc-tpl="497" class="spread">
+            <a data-dc-tpl="498" href="#" class="row frow">
+              <span data-dc-tpl="499" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="500" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">08:15</span></span><span data-dc-tpl="501" style="font-size: 12.5px; color: var(--mute);"><span class="sc-interp">03:15 EST</span></span></span>
+              <span data-dc-tpl="502" style="display: flex; flex-direction: column; gap: 4px; min-width: 0px;">
+                <span data-dc-tpl="503" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">OPF → TEB</span> <span data-dc-tpl="504" style="font-weight: 500; font-size: 13.5px; color: var(--mute);">· <span class="sc-interp">N555EX · Falcon 50</span></span></span>
+                <span data-dc-tpl="506" style="font-size: 13.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Crew not assigned: no Falcon 50 crew is free</span></span>
+              </span>
+              <span data-dc-tpl="508" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--alertbg); color: var(--alert);"><span class="sc-interp">Blocked</span></span>
+            </a>
+          </li>
+        
+          <li data-dc-tpl="497" class="spread">
+            <a data-dc-tpl="498" href="#" class="row frow">
+              <span data-dc-tpl="499" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="500" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">08:30</span></span><span data-dc-tpl="501" style="font-size: 12.5px; color: var(--mute);"><span class="sc-interp">03:30 EST</span></span></span>
+              <span data-dc-tpl="502" style="display: flex; flex-direction: column; gap: 4px; min-width: 0px;">
+                <span data-dc-tpl="503" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">TEB → VNY</span> <span data-dc-tpl="504" style="font-weight: 500; font-size: 13.5px; color: var(--mute);">· <span class="sc-interp">N50HV · Falcon 50</span></span></span>
+                <span data-dc-tpl="506" style="font-size: 13.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Released by Peter Lindgren, Chief Pilot, 07:49 UTC</span></span>
+              </span>
+              <span data-dc-tpl="508" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--accent-soft); color: var(--accent-text);"><span class="sc-interp">Boarding</span></span>
+            </a>
+          </li>
+        
+          <li data-dc-tpl="497" class="spread">
+            <a data-dc-tpl="498" href="#" class="row frow">
+              <span data-dc-tpl="499" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="500" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">11:15</span></span><span data-dc-tpl="501" style="font-size: 12.5px; color: var(--mute);"><span class="sc-interp">06:15 EST</span></span></span>
+              <span data-dc-tpl="502" style="display: flex; flex-direction: column; gap: 4px; min-width: 0px;">
+                <span data-dc-tpl="503" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">OPF → TEB</span> <span data-dc-tpl="504" style="font-weight: 500; font-size: 13.5px; color: var(--mute);">· <span class="sc-interp">N10QR · Gulfstream G550</span></span></span>
+                <span data-dc-tpl="506" style="font-size: 13.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Company duty policy (GOM 14 h): Okafor reaches 14.4 h at release 14:25 UTC</span></span>
+              </span>
+              <span data-dc-tpl="508" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--warnbg); color: var(--warn);"><span class="sc-interp">Held</span></span>
+            </a>
+          </li>
+        
+          <li data-dc-tpl="497" class="spread">
+            <a data-dc-tpl="498" href="#" class="row frow">
+              <span data-dc-tpl="499" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="500" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">13:30</span></span><span data-dc-tpl="501" style="font-size: 12.5px; color: var(--mute);"><span class="sc-interp">08:30 EST</span></span></span>
+              <span data-dc-tpl="502" style="display: flex; flex-direction: column; gap: 4px; min-width: 0px;">
+                <span data-dc-tpl="503" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">TEB → OPF</span> <span data-dc-tpl="504" style="font-weight: 500; font-size: 13.5px; color: var(--mute);">· <span class="sc-interp">N555EX · Falcon 50</span></span></span>
+                <span data-dc-tpl="506" style="font-size: 13.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Crew not assigned (ORB-24123-2, added leg)</span></span>
+              </span>
+              <span data-dc-tpl="508" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--alertbg); color: var(--alert);"><span class="sc-interp">Blocked</span></span>
+            </a>
+          </li>
+        
+          <li data-dc-tpl="497" class="spread">
+            <a data-dc-tpl="498" href="#" class="row frow">
+              <span data-dc-tpl="499" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="500" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">14:40</span></span><span data-dc-tpl="501" style="font-size: 12.5px; color: var(--mute);"><span class="sc-interp">06:40 PST</span></span></span>
+              <span data-dc-tpl="502" style="display: flex; flex-direction: column; gap: 4px; min-width: 0px;">
+                <span data-dc-tpl="503" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">LAX → SFO</span> <span data-dc-tpl="504" style="font-weight: 500; font-size: 13.5px; color: var(--mute);">· <span class="sc-interp">N88TL · Falcon 2000</span></span></span>
+                <span data-dc-tpl="506" style="font-size: 13.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Crew qualifications: Sofia Lindqvist not vetted (TSA renewal pending)</span></span>
+              </span>
+              <span data-dc-tpl="508" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--alertbg); color: var(--alert);"><span class="sc-interp">Blocked</span></span>
+            </a>
+          </li>
+        
+          <li data-dc-tpl="497" class="spread">
+            <a data-dc-tpl="498" href="#" class="row frow">
+              <span data-dc-tpl="499" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="500" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">17:20</span></span><span data-dc-tpl="501" style="font-size: 12.5px; color: var(--mute);"><span class="sc-interp">12:20 EST</span></span></span>
+              <span data-dc-tpl="502" style="display: flex; flex-direction: column; gap: 4px; min-width: 0px;">
+                <span data-dc-tpl="503" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">TEB → MIA</span> <span data-dc-tpl="504" style="font-weight: 500; font-size: 13.5px; color: var(--mute);">· <span class="sc-interp">N50OR · Global 6000</span></span></span>
+                <span data-dc-tpl="506" style="font-size: 13.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Company duty policy (GOM 14 h): ORB-24104 crew exceeds 14 h at release</span></span>
+              </span>
+              <span data-dc-tpl="508" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--warnbg); color: var(--warn);"><span class="sc-interp">Held</span></span>
+            </a>
+          </li>
+        
+          <li data-dc-tpl="497" class="spread">
+            <a data-dc-tpl="498" href="#" class="row frow">
+              <span data-dc-tpl="499" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="500" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">20:10</span></span><span data-dc-tpl="501" style="font-size: 12.5px; color: var(--mute);"><span class="sc-interp">12:10 PST</span></span></span>
+              <span data-dc-tpl="502" style="display: flex; flex-direction: column; gap: 4px; min-width: 0px;">
+                <span data-dc-tpl="503" style="font-size: 15.5px; font-weight: 600;"><span class="sc-interp">VNY → LAS</span> <span data-dc-tpl="504" style="font-weight: 500; font-size: 13.5px; color: var(--mute);">· <span class="sc-interp">N110B · Challenger 350</span></span></span>
+                <span data-dc-tpl="506" style="font-size: 13.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">PIC not assigned: two-pilot crew under the OpSpecs</span></span>
+              </span>
+              <span data-dc-tpl="508" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--alertbg); color: var(--alert);"><span class="sc-interp">Blocked</span></span>
+            </a>
+          </li>
+        
+      </ol>
+      <div data-dc-tpl="509" style="border-top: 1px solid var(--line); padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+        <span data-dc-tpl="510" style="font-size: 13.5px; color: var(--mute);">7 flights · 1 boarding · 2 held · 4 blocked</span>
+        <a data-dc-tpl="511" href="#" class="cta-soft sm">Open the schedule <svg data-dc-tpl="512" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="513" d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+    </div>
+
+    <div data-dc-tpl="514" id="crew" class="card c5 rv pair" style="scroll-margin-top: 24px; animation-delay: 0.28s; padding: 28px 0px 0px; display: flex; flex-direction: column; min-width: 0px;">
+      <div data-dc-tpl="515" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 0px 28px 18px;">
+        <div data-dc-tpl="516" style="display: flex; flex-direction: column; gap: 5px;">
+          <h2 data-dc-tpl="517" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Crew alerts</h2>
+          <span data-dc-tpl="518" style="font-size: 13.5px; color: var(--mute);">GOM and Part 135 duty limits</span>
+        </div>
+        <div data-dc-tpl="519" role="tablist" aria-label="Filter crew alerts" style="display: flex; gap: 2px; padding: 4px; border-radius: 14px; box-shadow: var(--press);">
+          <button data-dc-tpl="521" data-atab="all" role="tab" aria-selected="true" class="btn" style="min-height: 34px; padding: 0px 12px; border-radius: 11px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; background: var(--surf); box-shadow: var(--raiseS); color: var(--accent-text);"><span class="sc-interp">All 6</span></button><button data-dc-tpl="521" data-atab="act" role="tab" aria-selected="false" class="btn" style="min-height: 34px; padding: 0px 12px; border-radius: 11px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; background: transparent; color: var(--ink2);"><span class="sc-interp">Action 4</span></button><button data-dc-tpl="521" data-atab="watch" role="tab" aria-selected="false" class="btn" style="min-height: 34px; padding: 0px 12px; border-radius: 11px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; background: transparent; color: var(--ink2);"><span class="sc-interp">Watch 2</span></button>
+        </div>
+      </div>
+      <div data-dc-tpl="522" class="pane" style="display: flex; flex-direction: column;">
+        
+          <div data-dc-tpl="524" data-alert="hale" data-sev="act" style="border-top: 1px solid var(--line);">
+            <button data-dc-tpl="525" class="row" data-toggle="1" aria-expanded="true" style="width: 100%; border: 0px; background: transparent; cursor: pointer; text-align: left; padding: 17px 28px; display: flex; align-items: center; gap: 14px;">
+              <span data-dc-tpl="526" style="width: 8px; height: 8px; border-radius: 999px; background: var(--warn); flex: 0 0 auto; align-self: flex-start; margin-top: 7px;"></span>
+              <span data-dc-tpl="527" style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 0%; min-width: 0px;">
+                <span data-dc-tpl="528" style="display: flex; align-items: baseline; gap: 10px;"><span data-dc-tpl="529" style="font-size: 15px; font-weight: 600;"><span class="sc-interp">Marcus Hale</span></span><span data-dc-tpl="530" style="font-size: 13px; font-weight: 600; color: var(--warn);"><span class="sc-interp">Action needed</span></span></span>
+                <span data-dc-tpl="531" style="font-size: 13.5px; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;"><span class="sc-interp">Company duty limit (GOM 14 h) · 135.267 within limits · TEB → MIA (ORB-24104) is held</span></span>
+              </span>
+              <span data-dc-tpl="533" style="flex: 0 0 auto; font-size: 13.5px; font-weight: 600; color: var(--alert); white-space: nowrap;"><span class="sc-interp">16.0</span> / 14 h</span>
+              <svg data-dc-tpl="534" data-chev="1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 auto; color: var(--mute); transition: transform .35s var(--e); transform: rotate(180deg);"><path data-dc-tpl="535" d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            
+              <div data-dc-tpl="537" class="rv" data-detail="1" style="padding: 2px 28px 22px 50px; display: flex; flex-direction: column; gap: 14px;">
+                <div data-dc-tpl="538" style="display: flex; flex-wrap: wrap; gap: 6px;"><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">Company policy · GOM</span></span><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">135.267</span></span></div>
+                
+                  <span data-dc-tpl="542" style="display: flex; flex-direction: column; gap: 8px;">
+                    <span data-dc-tpl="543" style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mute);"><span data-dc-tpl="544"><span class="sc-interp">3.2</span> h on duty now · <b data-dc-tpl="545" style="color: var(--alert); font-weight: 600;"><span class="sc-interp">16.0</span> h</b> at release</span><span data-dc-tpl="546">limit 14 h</span></span>
+                    <span data-dc-tpl="547" style="position: relative; height: 8px; border-radius: 999px; box-shadow: var(--press); display: block;">
+                      <span data-dc-tpl="548" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 88.9%; border-radius: 999px; background: repeating-linear-gradient(135deg, var(--alertbg) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--alertbg);"></span>
+                      <span data-dc-tpl="549" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 17.8%; border-radius: 999px; background: var(--accent-grad);"></span>
+                      <span data-dc-tpl="550" style="position: absolute; left: 77.8%; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--ink2);"></span>
+                    </span>
+                  </span>
+                  <div data-dc-tpl="551" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Duty now</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">3.2 of 14 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Report 04:43 UTC</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">At release</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">16.0 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">20:40 UTC incl. 30 min post-flight</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Flight time (logged legs)</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">2.8 of 10 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">0.0 h flown + 2.8 h planned</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Last rest</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">11.6 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Before this duty period</span></span>
+                      </div>
+                    
+                  </div>
+                
+                <p data-dc-tpl="557" style="margin: 0px; font-size: 13.5px; color: var(--ink2); line-height: 1.6;"><span class="sc-interp">Marcus Hale · company duty limit (GOM 14 h) · 135.267 within limits · 3.2 of 14 h duty now (report 04:43 UTC), 16.0 h at release 20:40 UTC incl. 30 min post-flight; 0.0 h flown + 2.8 h planned = 2.8 of 10 h flight time (logged legs), 11.6 h last rest. TEB → MIA (ORB-24104) is held.</span></p>
+                <div data-dc-tpl="558" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a data-dc-tpl="559" href="#" class="cta sm">Open in Crew</a>
+                  <a data-dc-tpl="561" href="#" class="cta-soft sm"><span class="sc-interp">View ORB-24104</span></a>
+                </div>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="524" data-alert="vasquez" data-sev="act" style="border-top: 1px solid var(--line);">
+            <button data-dc-tpl="525" class="row" data-toggle="1" aria-expanded="true" style="width: 100%; border: 0px; background: transparent; cursor: pointer; text-align: left; padding: 17px 28px; display: flex; align-items: center; gap: 14px;">
+              <span data-dc-tpl="526" style="width: 8px; height: 8px; border-radius: 999px; background: var(--warn); flex: 0 0 auto; align-self: flex-start; margin-top: 7px;"></span>
+              <span data-dc-tpl="527" style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 0%; min-width: 0px;">
+                <span data-dc-tpl="528" style="display: flex; align-items: baseline; gap: 10px;"><span data-dc-tpl="529" style="font-size: 15px; font-weight: 600;"><span class="sc-interp">Elena Vasquez</span></span><span data-dc-tpl="530" style="font-size: 13px; font-weight: 600; color: var(--warn);"><span class="sc-interp">Action needed</span></span></span>
+                <span data-dc-tpl="531" style="font-size: 13.5px; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;"><span class="sc-interp">Company duty limit (GOM 14 h) · 135.267 within limits · TEB → MIA (ORB-24104) is held</span></span>
+              </span>
+              <span data-dc-tpl="533" style="flex: 0 0 auto; font-size: 13.5px; font-weight: 600; color: var(--alert); white-space: nowrap;"><span class="sc-interp">16.0</span> / 14 h</span>
+              <svg data-dc-tpl="534" data-chev="1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 auto; color: var(--mute); transition: transform .35s var(--e); transform: rotate(180deg);"><path data-dc-tpl="535" d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            
+              <div data-dc-tpl="537" class="rv" data-detail="1" style="padding: 2px 28px 22px 50px; display: flex; flex-direction: column; gap: 14px;">
+                <div data-dc-tpl="538" style="display: flex; flex-wrap: wrap; gap: 6px;"><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">Company policy · GOM</span></span><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">135.267</span></span></div>
+                
+                  <span data-dc-tpl="542" style="display: flex; flex-direction: column; gap: 8px;">
+                    <span data-dc-tpl="543" style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mute);"><span data-dc-tpl="544"><span class="sc-interp">3.2</span> h on duty now · <b data-dc-tpl="545" style="color: var(--alert); font-weight: 600;"><span class="sc-interp">16.0</span> h</b> at release</span><span data-dc-tpl="546">limit 14 h</span></span>
+                    <span data-dc-tpl="547" style="position: relative; height: 8px; border-radius: 999px; box-shadow: var(--press); display: block;">
+                      <span data-dc-tpl="548" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 88.9%; border-radius: 999px; background: repeating-linear-gradient(135deg, var(--alertbg) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--alertbg);"></span>
+                      <span data-dc-tpl="549" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 17.8%; border-radius: 999px; background: var(--accent-grad);"></span>
+                      <span data-dc-tpl="550" style="position: absolute; left: 77.8%; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--ink2);"></span>
+                    </span>
+                  </span>
+                  <div data-dc-tpl="551" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Duty now</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">3.2 of 14 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Report 04:43 UTC</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">At release</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">16.0 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">20:40 UTC incl. 30 min post-flight</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Flight time (logged legs)</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">2.8 of 10 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">0.0 h flown + 2.8 h planned</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Last rest</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">11.6 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Before this duty period</span></span>
+                      </div>
+                    
+                  </div>
+                
+                <p data-dc-tpl="557" style="margin: 0px; font-size: 13.5px; color: var(--ink2); line-height: 1.6;"><span class="sc-interp">Elena Vasquez · company duty limit (GOM 14 h) · 135.267 within limits · 3.2 of 14 h duty now (report 04:43 UTC), 16.0 h at release 20:40 UTC incl. 30 min post-flight; 0.0 h flown + 2.8 h planned = 2.8 of 10 h flight time (logged legs), 11.6 h last rest. TEB → MIA (ORB-24104) is held.</span></p>
+                <div data-dc-tpl="558" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a data-dc-tpl="559" href="#" class="cta sm">Open in Crew</a>
+                  <a data-dc-tpl="561" href="#" class="cta-soft sm"><span class="sc-interp">View ORB-24104</span></a>
+                </div>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="524" data-alert="okafor" data-sev="act" style="border-top: 1px solid var(--line);">
+            <button data-dc-tpl="525" class="row" data-toggle="1" aria-expanded="true" style="width: 100%; border: 0px; background: transparent; cursor: pointer; text-align: left; padding: 17px 28px; display: flex; align-items: center; gap: 14px;">
+              <span data-dc-tpl="526" style="width: 8px; height: 8px; border-radius: 999px; background: var(--warn); flex: 0 0 auto; align-self: flex-start; margin-top: 7px;"></span>
+              <span data-dc-tpl="527" style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 0%; min-width: 0px;">
+                <span data-dc-tpl="528" style="display: flex; align-items: baseline; gap: 10px;"><span data-dc-tpl="529" style="font-size: 15px; font-weight: 600;"><span class="sc-interp">Daniel Okafor</span></span><span data-dc-tpl="530" style="font-size: 13px; font-weight: 600; color: var(--warn);"><span class="sc-interp">Action needed</span></span></span>
+                <span data-dc-tpl="531" style="font-size: 13.5px; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;"><span class="sc-interp">Company duty limit (GOM 14 h) · 135.267 within limits · OPF → TEB (ORB-24099) is held</span></span>
+              </span>
+              <span data-dc-tpl="533" style="flex: 0 0 auto; font-size: 13.5px; font-weight: 600; color: var(--alert); white-space: nowrap;"><span class="sc-interp">14.4</span> / 14 h</span>
+              <svg data-dc-tpl="534" data-chev="1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 auto; color: var(--mute); transition: transform .35s var(--e); transform: rotate(180deg);"><path data-dc-tpl="535" d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            
+              <div data-dc-tpl="537" class="rv" data-detail="1" style="padding: 2px 28px 22px 50px; display: flex; flex-direction: column; gap: 14px;">
+                <div data-dc-tpl="538" style="display: flex; flex-wrap: wrap; gap: 6px;"><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">Company policy · GOM</span></span><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">135.267</span></span></div>
+                
+                  <span data-dc-tpl="542" style="display: flex; flex-direction: column; gap: 8px;">
+                    <span data-dc-tpl="543" style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mute);"><span data-dc-tpl="544"><span class="sc-interp">7.9</span> h on duty now · <b data-dc-tpl="545" style="color: var(--alert); font-weight: 600;"><span class="sc-interp">14.4</span> h</b> at release</span><span data-dc-tpl="546">limit 14 h</span></span>
+                    <span data-dc-tpl="547" style="position: relative; height: 8px; border-radius: 999px; box-shadow: var(--press); display: block;">
+                      <span data-dc-tpl="548" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 80%; border-radius: 999px; background: repeating-linear-gradient(135deg, var(--alertbg) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--alertbg);"></span>
+                      <span data-dc-tpl="549" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 43.9%; border-radius: 999px; background: var(--accent-grad);"></span>
+                      <span data-dc-tpl="550" style="position: absolute; left: 77.8%; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--ink2);"></span>
+                    </span>
+                  </span>
+                  <div data-dc-tpl="551" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Duty now</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">7.9 of 14 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Report 00:01 UTC</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">At release</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">14.4 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">14:25 UTC incl. 30 min post-flight</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Flight time (logged legs)</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">2.7 of 10 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">0.0 h flown + 2.7 h planned</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Last rest</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">12.0 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Before this duty period</span></span>
+                      </div>
+                    
+                  </div>
+                
+                <p data-dc-tpl="557" style="margin: 0px; font-size: 13.5px; color: var(--ink2); line-height: 1.6;"><span class="sc-interp">Daniel Okafor · company duty limit (GOM 14 h) · 135.267 within limits · 7.9 of 14 h duty now (report 00:01 UTC), 14.4 h at release 14:25 UTC incl. 30 min post-flight; 0.0 h flown + 2.7 h planned = 2.7 of 10 h flight time (logged legs), 12.0 h last rest. OPF → TEB (ORB-24099) is held.</span></p>
+                <div data-dc-tpl="558" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a data-dc-tpl="559" href="#" class="cta sm">Open in Crew</a>
+                  <a data-dc-tpl="561" href="#" class="cta-soft sm"><span class="sc-interp">View ORB-24099</span></a>
+                </div>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="524" data-alert="carver" data-sev="act" style="border-top: 1px solid var(--line);">
+            <button data-dc-tpl="525" class="row" data-toggle="1" aria-expanded="true" style="width: 100%; border: 0px; background: transparent; cursor: pointer; text-align: left; padding: 17px 28px; display: flex; align-items: center; gap: 14px;">
+              <span data-dc-tpl="526" style="width: 8px; height: 8px; border-radius: 999px; background: var(--warn); flex: 0 0 auto; align-self: flex-start; margin-top: 7px;"></span>
+              <span data-dc-tpl="527" style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 0%; min-width: 0px;">
+                <span data-dc-tpl="528" style="display: flex; align-items: baseline; gap: 10px;"><span data-dc-tpl="529" style="font-size: 15px; font-weight: 600;"><span class="sc-interp">Ben Carver</span></span><span data-dc-tpl="530" style="font-size: 13px; font-weight: 600; color: var(--warn);"><span class="sc-interp">Action needed</span></span></span>
+                <span data-dc-tpl="531" style="font-size: 13.5px; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;"><span class="sc-interp">Company duty limit (GOM 14 h) · 135.273 within limits · TEB → MIA (ORB-24104) is held</span></span>
+              </span>
+              <span data-dc-tpl="533" style="flex: 0 0 auto; font-size: 13.5px; font-weight: 600; color: var(--alert); white-space: nowrap;"><span class="sc-interp">16.0</span> / 14 h</span>
+              <svg data-dc-tpl="534" data-chev="1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 auto; color: var(--mute); transition: transform .35s var(--e); transform: rotate(180deg);"><path data-dc-tpl="535" d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            
+              <div data-dc-tpl="537" class="rv" data-detail="1" style="padding: 2px 28px 22px 50px; display: flex; flex-direction: column; gap: 14px;">
+                <div data-dc-tpl="538" style="display: flex; flex-wrap: wrap; gap: 6px;"><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">Company policy · GOM</span></span><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">135.273</span></span></div>
+                
+                  <span data-dc-tpl="542" style="display: flex; flex-direction: column; gap: 8px;">
+                    <span data-dc-tpl="543" style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mute);"><span data-dc-tpl="544"><span class="sc-interp">3.2</span> h on duty now · <b data-dc-tpl="545" style="color: var(--alert); font-weight: 600;"><span class="sc-interp">16.0</span> h</b> at release</span><span data-dc-tpl="546">limit 14 h</span></span>
+                    <span data-dc-tpl="547" style="position: relative; height: 8px; border-radius: 999px; box-shadow: var(--press); display: block;">
+                      <span data-dc-tpl="548" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 88.9%; border-radius: 999px; background: repeating-linear-gradient(135deg, var(--alertbg) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--alertbg);"></span>
+                      <span data-dc-tpl="549" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 17.8%; border-radius: 999px; background: var(--accent-grad);"></span>
+                      <span data-dc-tpl="550" style="position: absolute; left: 77.8%; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--ink2);"></span>
+                    </span>
+                  </span>
+                  <div data-dc-tpl="551" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Duty now</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">3.2 of 14 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Report 04:43 UTC</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">At release</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">16.0 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">20:40 UTC incl. 30 min post-flight</span></span>
+                      </div>
+                    
+                      <div data-dc-tpl="553" style="padding: 12px 14px; border-radius: 14px; box-shadow: var(--press); display: flex; flex-direction: column; gap: 3px;">
+                        <span data-dc-tpl="554" style="font-size: 12.5px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Last rest</span></span>
+                        <span data-dc-tpl="555" style="font-size: 14.5px; font-weight: 600;"><span class="sc-interp">11.6 h</span></span>
+                        <span data-dc-tpl="556" style="font-size: 12.5px; color: var(--mute); line-height: 1.4;"><span class="sc-interp">Before this duty period</span></span>
+                      </div>
+                    
+                  </div>
+                
+                <p data-dc-tpl="557" style="margin: 0px; font-size: 13.5px; color: var(--ink2); line-height: 1.6;"><span class="sc-interp">Ben Carver · company duty limit (GOM 14 h) · 135.273 within limits · 3.2 of 14 h duty now (report 04:43 UTC), 16.0 h at release 20:40 UTC incl. 30 min post-flight; 11.6 h last rest. TEB → MIA (ORB-24104) is held.</span></p>
+                <div data-dc-tpl="558" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a data-dc-tpl="559" href="#" class="cta sm">Open in Crew</a>
+                  <a data-dc-tpl="561" href="#" class="cta-soft sm"><span class="sc-interp">View ORB-24104</span></a>
+                </div>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="524" data-alert="brooks" data-sev="watch" style="border-top: 1px solid var(--line);">
+            <button data-dc-tpl="525" class="row" data-toggle="1" aria-expanded="true" style="width: 100%; border: 0px; background: transparent; cursor: pointer; text-align: left; padding: 17px 28px; display: flex; align-items: center; gap: 14px;">
+              <span data-dc-tpl="526" style="width: 8px; height: 8px; border-radius: 999px; background: var(--mute); flex: 0 0 auto; align-self: flex-start; margin-top: 7px;"></span>
+              <span data-dc-tpl="527" style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 0%; min-width: 0px;">
+                <span data-dc-tpl="528" style="display: flex; align-items: baseline; gap: 10px;"><span data-dc-tpl="529" style="font-size: 15px; font-weight: 600;"><span class="sc-interp">Hannah Brooks</span></span><span data-dc-tpl="530" style="font-size: 13px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Watch</span></span></span>
+                <span data-dc-tpl="531" style="font-size: 13.5px; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;"><span class="sc-interp">Not night-current · Day-current only (Challenger 604, DAL)</span></span>
+              </span>
+              
+              <svg data-dc-tpl="534" data-chev="1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 auto; color: var(--mute); transition: transform .35s var(--e); transform: rotate(180deg);"><path data-dc-tpl="535" d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            
+              <div data-dc-tpl="537" class="rv" data-detail="1" style="padding: 2px 28px 22px 50px; display: flex; flex-direction: column; gap: 14px;">
+                <div data-dc-tpl="538" style="display: flex; flex-wrap: wrap; gap: 6px;"><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">61.55</span></span></div>
+                
+                <p data-dc-tpl="557" style="margin: 0px; font-size: 13.5px; color: var(--ink2); line-height: 1.6;"><span class="sc-interp">Hannah Brooks · not night-current. Day-current only (Challenger 604, DAL). No night legs until recency is restored.</span></p>
+                <div data-dc-tpl="558" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a data-dc-tpl="559" href="#" class="cta sm">Open in Crew</a>
+                  
+                </div>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="524" data-alert="pryce" data-sev="watch" style="border-top: 1px solid var(--line);">
+            <button data-dc-tpl="525" class="row" data-toggle="1" aria-expanded="true" style="width: 100%; border: 0px; background: transparent; cursor: pointer; text-align: left; padding: 17px 28px; display: flex; align-items: center; gap: 14px;">
+              <span data-dc-tpl="526" style="width: 8px; height: 8px; border-radius: 999px; background: var(--mute); flex: 0 0 auto; align-self: flex-start; margin-top: 7px;"></span>
+              <span data-dc-tpl="527" style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 0%; min-width: 0px;">
+                <span data-dc-tpl="528" style="display: flex; align-items: baseline; gap: 10px;"><span data-dc-tpl="529" style="font-size: 15px; font-weight: 600;"><span class="sc-interp">Owen Pryce</span></span><span data-dc-tpl="530" style="font-size: 13px; font-weight: 600; color: var(--mute);"><span class="sc-interp">Watch</span></span></span>
+                <span data-dc-tpl="531" style="font-size: 13.5px; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;"><span class="sc-interp">Not eligible yet · Pre-employment test result and PRD review pending</span></span>
+              </span>
+              
+              <svg data-dc-tpl="534" data-chev="1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 auto; color: var(--mute); transition: transform .35s var(--e); transform: rotate(180deg);"><path data-dc-tpl="535" d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            
+              <div data-dc-tpl="537" class="rv" data-detail="1" style="padding: 2px 28px 22px 50px; display: flex; flex-direction: column; gap: 14px;">
+                <div data-dc-tpl="538" style="display: flex; flex-wrap: wrap; gap: 6px;"><span data-dc-tpl="540" style="padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--bg2);"><span class="sc-interp">Part 120</span></span></div>
+                
+                <p data-dc-tpl="557" style="margin: 0px; font-size: 13.5px; color: var(--ink2); line-height: 1.6;"><span class="sc-interp">Owen Pryce · not eligible yet. Pre-employment test result and PRD review pending. Cannot be assigned.</span></p>
+                <div data-dc-tpl="558" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a data-dc-tpl="559" href="#" class="cta sm">Open in Crew</a>
+                  
+                </div>
+              </div>
+            
+          </div>
+        
+      </div>
+      <div data-dc-tpl="562" style="border-top: 1px solid var(--line); padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+        <span data-dc-tpl="563" style="font-size: 13.5px; color: var(--mute);">4 need action · 2 to watch</span>
+        <a data-dc-tpl="564" href="#" class="cta-soft sm">Open crew <svg data-dc-tpl="565" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="566" d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section data-dc-tpl="567" id="fleet" class="card rv" aria-labelledby="fleet-h" style="scroll-margin-top: 24px; animation-delay: 0.32s; padding: 28px 0px 8px; display: flex; flex-direction: column; min-width: 0px;">
+    <div data-dc-tpl="568" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 0px 28px;">
+      <div data-dc-tpl="569" style="display: flex; flex-direction: column; gap: 5px;">
+        <div data-dc-tpl="570" style="display: flex; align-items: center; gap: 10px;">
+          <h2 data-dc-tpl="571" id="fleet-h" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Live fleet</h2>
+          <span data-dc-tpl="572" style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--okbg); color: var(--ok); font-size: 12.5px; font-weight: 600;"><span data-dc-tpl="573" style="width: 6px; height: 6px; border-radius: 999px; background: var(--ok);"></span>Live</span>
+        </div>
+        <span data-dc-tpl="574" style="font-size: 13.5px; color: var(--mute);">9 aircraft · Updated 07:55 UTC</span>
+      </div>
+      <a data-dc-tpl="575" href="#" class="cta-soft sm">Open fleet <svg data-dc-tpl="576" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="577" d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+
+    <div data-dc-tpl="578" class="fl" style="margin: 22px 28px 0px;">
+      <div data-dc-tpl="579" class="mapbox" style="position: relative; border-radius: 24px; box-shadow: var(--press); min-width: 0px; min-height: 380px; overflow: hidden;">
+        <svg data-dc-tpl="580" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fleet map: aircraft moving between SFO, LAX, VNY, LAS, ASE, DAL, TEB, OPF and MIA" style="position: absolute; inset: 12px 16px 58px; width: calc(100% - 32px); height: calc(100% - 70px); display: block; overflow: visible;">
+          <g data-dc-tpl="581" stroke-width="1" style="stroke: var(--line);"><line data-dc-tpl="582" x1="0" y1="60" x2="600" y2="60"></line><line data-dc-tpl="583" x1="0" y1="140" x2="600" y2="140"></line><line data-dc-tpl="584" x1="0" y1="220" x2="600" y2="220"></line><line data-dc-tpl="585" x1="120" y1="0" x2="120" y2="300"></line><line data-dc-tpl="586" x1="240" y1="0" x2="240" y2="300"></line><line data-dc-tpl="587" x1="360" y1="0" x2="360" y2="300"></line><line data-dc-tpl="588" x1="480" y1="0" x2="480" y2="300"></line></g>
+          <path data-dc-tpl="589" class="flow" d="M36 144 Q280 20 519 111" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".4" style="stroke: var(--accent);"></path><path data-dc-tpl="590" class="flow" d="M191 128 Q250 130 291 192" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".75" style="stroke: var(--warn);"></path><path data-dc-tpl="591" class="flow" d="M519 111 Q470 160 457 261" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".4" style="stroke: var(--accent);"></path><path data-dc-tpl="592" class="flow" d="M108 159 Q150 112 191 128" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".4" style="stroke: var(--accent);"></path><path data-dc-tpl="593" class="flow" d="M291 192 Q390 262 457 261" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".4" style="stroke: var(--accent);"></path><path data-dc-tpl="594" class="flow" d="M80 171 Q180 236 291 192" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".4" style="stroke: var(--accent);"></path><path data-dc-tpl="595" class="flow" d="M191 128 Q360 70 519 111" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".4" style="stroke: var(--accent);"></path>
+          <g data-dc-tpl="596" font-size="13" font-weight="600" style="fill: var(--ink2);"><circle data-dc-tpl="597" class="pulse" cx="36" cy="144" r="4.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 0s;"></circle><circle data-dc-tpl="598" cx="36" cy="144" r="4.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="599" x="20" y="132">SFO</text><circle data-dc-tpl="600" class="pulse" cx="76" cy="181" r="4.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 0.4s;"></circle><circle data-dc-tpl="601" cx="76" cy="181" r="4.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="602" x="44" y="206">LAX</text><circle data-dc-tpl="603" class="pulse" cx="80" cy="171" r="3.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 0.8s;"></circle><circle data-dc-tpl="604" cx="80" cy="171" r="3.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="605" x="56" y="164">VNY</text><circle data-dc-tpl="606" class="pulse" cx="108" cy="159" r="4.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 1.2s;"></circle><circle data-dc-tpl="607" cx="108" cy="159" r="4.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="608" x="118" y="164">LAS</text><circle data-dc-tpl="609" class="pulse" cx="191" cy="128" r="4.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 1.6s;"></circle><circle data-dc-tpl="610" cx="191" cy="128" r="4.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="611" x="180" y="116">ASE</text><circle data-dc-tpl="612" class="pulse" cx="291" cy="192" r="4.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 2s;"></circle><circle data-dc-tpl="613" cx="291" cy="192" r="4.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="614" x="300" y="197">DAL</text><circle data-dc-tpl="615" class="pulse" cx="519" cy="111" r="4.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 2.4s;"></circle><circle data-dc-tpl="616" cx="519" cy="111" r="4.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="617" x="530" y="104">TEB</text><circle data-dc-tpl="618" class="pulse" cx="457" cy="261" r="4.5" fill="none" stroke-width="1.2" style="stroke: var(--accent); animation-delay: 2.8s;"></circle><circle data-dc-tpl="619" cx="457" cy="261" r="4.5" stroke-width="1.6" style="fill: var(--bg); stroke: var(--ink2);"></circle><text data-dc-tpl="620" x="468" y="266">OPF · MIA</text></g>
+          <g data-dc-tpl="621" class="mk" data-mk="ok" opacity="1"><g data-dc-tpl="622" class="p1" style="transform: translate(254.6px, 75.9px) rotate(-6.4deg);"><circle data-dc-tpl="623" class="halo" r="13" opacity=".16" style="fill: var(--ok);"></circle><path data-dc-tpl="624" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--ok); stroke: var(--bg); stroke-width: 1.2px;"></path></g><g data-dc-tpl="625" class="p2" style="transform: translate(182px, 88.9px) rotate(166.2deg);"><circle data-dc-tpl="626" class="halo" r="13" opacity=".16" style="fill: var(--ok);"></circle><path data-dc-tpl="627" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--ok); stroke: var(--bg); stroke-width: 1.2px;"></path></g><g data-dc-tpl="628" class="p4" style="transform: translate(476px, 180.6px) rotate(110.6deg);"><circle data-dc-tpl="629" class="halo" r="13" opacity=".16" style="fill: var(--ok);"></circle><path data-dc-tpl="630" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--ok); stroke: var(--bg); stroke-width: 1.2px;"></path></g><g data-dc-tpl="631" class="p5" style="transform: translate(149.8px, 127.8px) rotate(159.5deg);"><circle data-dc-tpl="632" class="halo" r="13" opacity=".16" style="fill: var(--ok);"></circle><path data-dc-tpl="633" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--ok); stroke: var(--bg); stroke-width: 1.2px;"></path></g><g data-dc-tpl="634" class="p6" style="transform: translate(365.1px, 236.6px) rotate(25.8deg);"><circle data-dc-tpl="635" class="halo" r="13" opacity=".16" style="fill: var(--ok);"></circle><path data-dc-tpl="636" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--ok); stroke: var(--bg); stroke-width: 1.2px;"></path></g><g data-dc-tpl="637" class="p7" style="transform: translate(161.8px, 205.6px) rotate(191.6deg);"><circle data-dc-tpl="638" class="halo" r="13" opacity=".16" style="fill: var(--ok);"></circle><path data-dc-tpl="639" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--ok); stroke: var(--bg); stroke-width: 1.2px;"></path></g></g>
+          <g data-dc-tpl="643" class="mk" data-mk="warn" opacity="1"><g data-dc-tpl="644" style="transform: translate(28px, 106px) rotate(150deg);"><circle data-dc-tpl="645" class="halo" r="13" opacity=".16" style="fill: var(--warn);"></circle><path data-dc-tpl="646" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--warn); stroke: var(--bg); stroke-width: 1.2px;"></path></g><g data-dc-tpl="647" style="transform: translate(474px, 236px) rotate(-60deg);"><circle data-dc-tpl="648" class="halo" r="13" opacity=".18" style="fill: var(--warn);"></circle><path data-dc-tpl="649" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--warn); stroke: var(--bg); stroke-width: 1.2px;"></path></g></g>
+          <g data-dc-tpl="650" class="mk" data-mk="bad" opacity="1"><g data-dc-tpl="651" style="transform: translate(302px, 172px) rotate(-20deg);"><circle data-dc-tpl="652" r="13" opacity=".18" style="fill: var(--alert);"></circle><path data-dc-tpl="653" d="M9 0C9-1 7-1.4 5-1.4L0-1.4-5-7.5-7.5-7.5-4-1.4-7.5-1.4-9.2-4-10.8-4-9.8 0-10.8 4-9.2 4-7.5 1.4-4 1.4-7.5 7.5-5 7.5 0 1.4 5 1.4C7 1.4 9 1 9 0Z" style="fill: var(--alert); stroke: var(--bg); stroke-width: 1.2px;"></path></g></g>
+        </svg>
+        <div data-dc-tpl="654" class="maplegend" style="position: absolute; left: 24px; bottom: 20px; display: flex; gap: 14px; flex-wrap: wrap; padding: 8px 14px; border-radius: 999px; background: var(--surf); box-shadow: var(--raiseS); font-size: 13px; font-weight: 600; color: var(--ink2);">
+          <span data-dc-tpl="655" style="display: inline-flex; align-items: center; gap: 6px;"><span data-dc-tpl="656" style="width: 8px; height: 8px; border-radius: 999px; background: var(--ok);"></span>Ready</span>
+          <span data-dc-tpl="657" style="display: inline-flex; align-items: center; gap: 6px;"><span data-dc-tpl="658" style="width: 8px; height: 8px; border-radius: 999px; background: var(--warn);"></span>Attention</span>
+          <span data-dc-tpl="659" style="display: inline-flex; align-items: center; gap: 6px;"><span data-dc-tpl="660" style="width: 8px; height: 8px; border-radius: 999px; background: var(--alert);"></span>Grounded</span>
+        </div>
+      </div>
+      <div data-dc-tpl="661" style="display: flex; flex-direction: column; gap: 16px; min-width: 0px;">
+        <div data-dc-tpl="662" style="flex: 1 1 0%; padding: 22px 24px; border-radius: 24px; box-shadow: var(--press); display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+          <span data-dc-tpl="663" style="font-size: 13.5px; font-weight: 600; color: var(--mute);">Readiness</span>
+          <div data-dc-tpl="664" style="display: flex; align-items: baseline; gap: 10px;"><span data-dc-tpl="665" style="font-size: 36px; font-weight: 600; letter-spacing: -0.035em; line-height: 1;">67%</span><span data-dc-tpl="666" style="font-size: 14px; color: var(--ink2);">6 of 9 ready</span></div>
+          <div data-dc-tpl="667" style="display: flex; height: 8px; gap: 3px; border-radius: 999px; overflow: hidden;"><span data-dc-tpl="668" class="bar" style="flex: 6 1 0%; background: var(--ok);"></span><span data-dc-tpl="669" class="bar" style="flex: 2 1 0%; background: var(--warn);"></span><span data-dc-tpl="670" class="bar" style="flex: 1 1 0%; background: var(--alert);"></span></div>
+          <span data-dc-tpl="671" style="font-size: 13.5px; color: var(--mute);">6 ready · 2 attention · 1 grounded</span>
+        </div>
+        <div data-dc-tpl="672" style="flex: 1 1 0%; padding: 22px 24px; border-radius: 24px; box-shadow: var(--press); display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+          <span data-dc-tpl="673" style="font-size: 13.5px; font-weight: 600; color: var(--mute);">Next departure</span>
+          <div data-dc-tpl="674" style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><span data-dc-tpl="675" style="font-size: 18px; font-weight: 600;">08:15 · OPF → TEB</span><span data-dc-tpl="676" style="padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--alertbg); color: var(--alert);">Blocked</span></div>
+          <span data-dc-tpl="677" style="font-size: 13.5px; color: var(--ink2);">N555EX · Falcon 50 · 03:15 EST</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-dc-tpl="678" style="margin: 30px 28px 0px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 20px;">
+      <div data-dc-tpl="679" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;">
+        <h3 data-dc-tpl="680" style="margin: 0px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Fleet status</h3>
+        <div data-dc-tpl="681" role="tablist" class="ftrack" aria-label="Filter fleet by status" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; box-shadow: var(--press);">
+          
+            <button data-dc-tpl="683" data-ftab="all" role="tab" aria-selected="true" class="chip" style="background: var(--accent-grad); color: rgb(255, 255, 255); box-shadow: 0 12px 24px -12px var(--accent-glow);"><span data-dc-tpl="684" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 0px 3px;"></span><span class="sc-interp">All</span><span data-dc-tpl="685" style="min-width: 26px; height: 24px; padding: 0px 8px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.22); color: rgb(255, 255, 255);"><span class="sc-interp">9</span></span></button>
+          
+            <button data-dc-tpl="683" data-ftab="ok" role="tab" aria-selected="false" class="chip" style="background: transparent; color: var(--ink2); box-shadow: none;"><span data-dc-tpl="684" style="width: 8px; height: 8px; border-radius: 999px; background: var(--ok); box-shadow: transparent 0px 0px 0px 3px;"></span><span class="sc-interp">Ready</span><span data-dc-tpl="685" style="min-width: 26px; height: 24px; padding: 0px 8px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-text);"><span class="sc-interp">6</span></span></button>
+          
+            <button data-dc-tpl="683" data-ftab="warn" role="tab" aria-selected="false" class="chip" style="background: transparent; color: var(--ink2); box-shadow: none;"><span data-dc-tpl="684" style="width: 8px; height: 8px; border-radius: 999px; background: var(--warn); box-shadow: transparent 0px 0px 0px 3px;"></span><span class="sc-interp">Attention</span><span data-dc-tpl="685" style="min-width: 26px; height: 24px; padding: 0px 8px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-text);"><span class="sc-interp">2</span></span></button>
+          
+            <button data-dc-tpl="683" data-ftab="bad" role="tab" aria-selected="false" class="chip" style="background: transparent; color: var(--ink2); box-shadow: none;"><span data-dc-tpl="684" style="width: 8px; height: 8px; border-radius: 999px; background: var(--alert); box-shadow: transparent 0px 0px 0px 3px;"></span><span class="sc-interp">Grounded</span><span data-dc-tpl="685" style="min-width: 26px; height: 24px; padding: 0px 8px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-text);"><span class="sc-interp">1</span></span></button>
+          
+        </div>
+      </div>
+      <label data-dc-tpl="686" class="fx" style="flex: 0 1 260px; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0px 16px; border-radius: 999px; color: var(--mute);">
+        <svg data-dc-tpl="687" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle data-dc-tpl="688" cx="11" cy="11" r="6.5"></circle><path data-dc-tpl="689" d="M20 20l-4-4"></path></svg>
+        <input data-dc-tpl="690" type="search" placeholder="Search aircraft…" aria-label="Search aircraft" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: transparent; outline: none; font-size: 14px; color: var(--ink);">
+      </label>
+    </div>
+    <div data-dc-tpl="691" style="overflow-x: auto; margin-top: 12px;">
+      <table data-dc-tpl="692" class="ft" style="min-width: 640px;">
+        <thead data-dc-tpl="693"><tr data-dc-tpl="694">
+          <th data-dc-tpl="695" scope="col" style="width: 34%; padding-left: 28px;">Aircraft</th>
+          <th data-dc-tpl="696" scope="col" style="width: 26%;">Status</th>
+          <th data-dc-tpl="697" scope="col" style="width: 20%;">Next flight</th>
+          <th data-dc-tpl="698" scope="col" style="width: 20%; text-align: right; padding-right: 28px;"><span data-dc-tpl="699" data-foot="1" style="font-weight: 500;"><span class="sc-interp">9 of 9 by next departure</span></span></th>
+        </tr></thead>
+        <tbody data-dc-tpl="700">
+          
+            <tr data-dc-tpl="702" class="row" data-st="ok">
+              <th data-dc-tpl="703" scope="row" title="Manufacturer's program · 135.411(a)(1) and 135.421" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N555EX</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Falcon 50</span> · <span class="sc-interp">Super midsize</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ok);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--ok);"></span><span class="sc-interp">Ready</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap;"><span class="sc-interp">OPF</span> → <span class="sc-interp">TEB</span></span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);"><span class="sc-interp">08:15</span> UTC</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk"><span class="sc-interp">Review release</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="ok">
+              <th data-dc-tpl="703" scope="row" title="Manufacturer's program · 135.411(a)(1) and 135.421" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N50HV</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Falcon 50</span> · <span class="sc-interp">Super midsize</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ok);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--ok);"></span><span class="sc-interp">Ready</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap;"><span class="sc-interp">TEB</span> → <span class="sc-interp">VNY</span></span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);"><span class="sc-interp">08:30</span> UTC</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk"><span class="sc-interp">Review release</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="warn">
+              <th data-dc-tpl="703" scope="row" title="Approved continuous program · 135.411(a)(2) · tracked in CAMP" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N10QR</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Gulfstream G550</span> · <span class="sc-interp">Heavy</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--warn);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--warn);"></span><span class="sc-interp">MEL deferral</span></span><span data-dc-tpl="712" style="font-size: 12.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Cabin PA inoperative · expires Sun, Nov 15</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap;"><span class="sc-interp">OPF</span> → <span class="sc-interp">TEB</span></span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);"><span class="sc-interp">11:15</span> UTC</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk"><span class="sc-interp">Review release</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="ok">
+              <th data-dc-tpl="703" scope="row" title="Approved continuous program · 135.411(a)(2) · tracked in CAMP" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N88TL</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Falcon 2000</span> · <span class="sc-interp">Super midsize</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ok);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--ok);"></span><span class="sc-interp">Ready</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap;"><span class="sc-interp">LAX</span> → <span class="sc-interp">SFO</span></span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);"><span class="sc-interp">14:40</span> UTC</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk"><span class="sc-interp">Review release</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="ok">
+              <th data-dc-tpl="703" scope="row" title="Approved continuous program · 135.411(a)(2) · tracked in CAMP" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N50OR</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Global 6000</span> · <span class="sc-interp">Heavy</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ok);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--ok);"></span><span class="sc-interp">Ready</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap;"><span class="sc-interp">TEB</span> → <span class="sc-interp">MIA</span></span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);"><span class="sc-interp">17:20</span> UTC</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk"><span class="sc-interp">Review release</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="ok">
+              <th data-dc-tpl="703" scope="row" title="Manufacturer's program · 135.411(a)(1) and 135.421" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N110B</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Challenger 350</span> · <span class="sc-interp">Super midsize</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ok);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--ok);"></span><span class="sc-interp">Ready</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap;"><span class="sc-interp">VNY</span> → <span class="sc-interp">LAS</span></span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);"><span class="sc-interp">20:10</span> UTC</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk"><span class="sc-interp">View aircraft</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="warn">
+              <th data-dc-tpl="703" scope="row" title="Manufacturer's program · 135.411(a)(1) and 135.421" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N415LJ</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Learjet 75 Liberty</span> · <span class="sc-interp">Midsize</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--warn);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--warn);"></span><span class="sc-interp">On hold</span></span><span data-dc-tpl="712" style="font-size: 12.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Owner request until Sun, Nov 8</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap;"><span class="sc-interp">SFO</span> → <span class="sc-interp">LAS</span></span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);"><span class="sc-interp">Tue, Nov 10</span></span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk" data-soon="Fleet"><span class="sc-interp">View aircraft</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="ok">
+              <th data-dc-tpl="703" scope="row" title="Manufacturer's program · 135.411(a)(1) and 135.421" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N27CJ</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Citation CJ3+</span> · <span class="sc-interp">Light</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ok);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--ok);"></span><span class="sc-interp">Ready</span></span><span data-dc-tpl="712" style="font-size: 12.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Not sellable · 2 documents missing</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--ink2);">No flight booked</span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);">At TEB</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk" data-soon="Fleet"><span class="sc-interp">View aircraft</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+            <tr data-dc-tpl="702" class="row" data-st="bad">
+              <th data-dc-tpl="703" scope="row" title="Manufacturer's program · 135.411(a)(1) and 135.421" style="text-align: left; padding: 16px 18px 16px 28px; font-weight: 400;">
+                <div data-dc-tpl="704" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="705" style="font-size: 14.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);"><span class="sc-interp">N92VT</span></span><span data-dc-tpl="706" style="font-size: 13.5px; color: var(--mute);"><span class="sc-interp">Challenger 604</span> · <span class="sc-interp">Heavy</span></span></div>
+              </th>
+              <td data-dc-tpl="707"><div data-dc-tpl="708" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;"><span data-dc-tpl="709" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--alert);"><span data-dc-tpl="710" style="width: 7px; height: 7px; border-radius: 999px; background: var(--alert);"></span><span class="sc-interp">Grounded</span></span><span data-dc-tpl="712" style="font-size: 12.5px; color: var(--mute); line-height: 1.45;"><span class="sc-interp">Engine oil pressure fluctuation (ATA 79)</span></span></div></td>
+              <td data-dc-tpl="713"><div data-dc-tpl="714" style="display: flex; flex-direction: column; gap: 3px;"><span data-dc-tpl="715" style="font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--ink2);">No flight booked</span><span data-dc-tpl="716" style="font-size: 13px; color: var(--mute);">At DAL · waiting on return to service</span></div></td>
+              <td data-dc-tpl="717" style="text-align: right; padding-right: 28px;"><a data-dc-tpl="718" href="#" class="lnk" data-soon="Maintenance"><span class="sc-interp">Open Maintenance</span> <svg data-dc-tpl="719" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path data-dc-tpl="720" d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+      <div data-dc-tpl="722" data-empty="1" style="margin: 8px 28px 20px; padding: 20px 22px; border-radius: 20px; box-shadow: var(--press); font-size: 14px; color: var(--ink2); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span data-dc-tpl="723" data-emptytext="1"><span class="sc-interp">No aircraft match “”.</span></span><a data-dc-tpl="724" href="#" class="cta-soft sm">Open fleet</a></div>
+    
+  </section></main></div><nav data-dc-tpl="725" class="mbar" aria-label="Quick navigation" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; justify-content: space-around; padding: 8px; border-radius: 22px; background: var(--surf); box-shadow: var(--raiseL);">
+  
+    <a data-dc-tpl="727" href="#" data-m="Overview" class="btn" aria-label="Overview" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: var(--accent-soft); color: var(--accent-text); text-decoration: none;">
+      <svg data-dc-tpl="728" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="729" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>
+      <span data-dc-tpl="730" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Overview</span></span>
+    </a>
+  
+    <a data-dc-tpl="727" href="../requests/index.html" data-m="Requests" class="btn" aria-label="Requests" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="728" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="729" d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg>
+      <span data-dc-tpl="730" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Requests</span></span>
+    </a>
+  
+    <a data-dc-tpl="727" href="../schedule/index.html" data-m="Schedule" class="btn" aria-label="Schedule" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="728" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="729" d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"></path></svg>
+      <span data-dc-tpl="730" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Schedule</span></span>
+    </a>
+  
+    <a data-dc-tpl="727" href="../crew/index.html" data-m="Crew" class="btn" aria-label="Crew" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="728" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="729" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+      <span data-dc-tpl="730" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Crew</span></span>
+    </a>
+  
+    <a data-dc-tpl="727" href="#" data-m="More" class="btn" aria-label="More" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="728" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="729" d="M5 12h.01M12 12h.01M19 12h.01"></path></svg>
+      <span data-dc-tpl="730" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">More</span></span>
+    </a>
+  </nav></div>
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

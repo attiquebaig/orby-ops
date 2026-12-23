@@ -1,0 +1,10 @@
+/* overview desktop: compact tiles, and every flight and crew alert visible without "Show all" (rows no longer stretch to fill the card) */
+@media (min-width:761px){
+  main.ovp section.okpi>.k3{padding:20px 22px!important;gap:10px!important}
+  main.ovp section.okpi :is(div,span).ov-num{font-size:36px!important;line-height:1!important}
+  main.ovp section.okpi .kfoot{padding-top:10px!important}
+  main.ovp #flights li.spread{flex:0 0 auto!important}
+  main.ovp #flights li.spread.oclip{display:flex!important}
+  main.ovp #crew [data-alert].oclip:not([hidden]):not(.ofilt){display:block!important}
+  main.ovp .card.pair>.omore{display:none!important}
+}

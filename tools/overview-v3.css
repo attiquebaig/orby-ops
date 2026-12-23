@@ -1,0 +1,13 @@
+
+/* overview on phones: a compact intro so the dashboard starts sooner */
+@media (max-width:760px){
+  main.main>header.rv{gap:6px!important;padding-bottom:0!important;margin-bottom:-6px}
+  main.main>header.rv h1{font-size:30px!important;line-height:1.1!important}
+  main.main>header.rv p{font-size:14.5px!important;line-height:1.45!important;margin-top:4px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  main.main>header.rv>div:last-child{font-size:12.5px!important;margin-top:2px!important}
+  /* Live fleet: Open fleet sits on the title row; the map toggle lines up with the card content */
+  #fleet>div:first-child{flex-wrap:nowrap!important;align-items:flex-start!important}
+  #fleet>div:first-child>div:first-child{min-width:0}
+  #fleet>div:first-child>.cta-soft{flex:none;margin-top:2px}
+  #fleet .omap{width:auto;margin:16px 28px 4px}
+}

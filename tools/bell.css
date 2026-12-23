@@ -1,0 +1,3 @@
+
+/* top bar: a slightly larger notification bell */
+header.top [data-nbtn] svg{width:21px!important;height:21px!important}

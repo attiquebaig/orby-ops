@@ -1,0 +1,24 @@
+/* density: about 15-20% tighter spacing so more fits on screen (rows, buttons, cards, section gaps) */
+@media (min-width:761px){
+  main.main button.cta:not(.sm),main.main button.cta-soft:not(.sm),main.main a.cta:not(.sm),main.main a.cta-soft:not(.sm){height:38px!important;min-height:38px!important;padding:0 18px!important;font-size:14px}
+  main.main :is(.fxr,.cxr,.krow,.lrow,.mrow){padding-top:8px!important;padding-bottom:8px!important;margin-bottom:0!important}
+  main.main .rqi{padding-top:13px!important;padding-bottom:13px!important}
+  main.main #flights .frow{padding-top:10px!important;padding-bottom:10px!important}
+  main.main #crew [data-alert]>button.row{padding-top:12px!important;padding-bottom:12px!important}
+  main.main #fleet table.ft tr.row>td{padding-top:11px!important;padding-bottom:11px!important}
+  main.main .fcard{padding:20px 22px!important;gap:12px!important}
+  main.main .fdh{padding-top:20px!important;padding-bottom:14px!important}
+  main.main .kstats{gap:14px!important}
+  main.ovp{gap:28px!important;padding-top:34px!important}
+  main.main .cgh{padding-top:4px!important;padding-bottom:6px!important}
+}
+@media (max-width:760px){
+  main.main :is(.fxr,.cxr,.krow,.lrow,.mrow){padding-top:9px!important;padding-bottom:9px!important}
+  main.main .rqi{padding-top:12px!important;padding-bottom:12px!important}
+  main.main .ovm-ca{padding-top:10px!important;padding-bottom:10px!important}
+  main.main .sev{padding-top:10px!important;padding-bottom:10px!important;margin-bottom:6px!important}
+  main.main .fcard{padding:16px!important;gap:12px!important}
+  main.ovp{gap:22px!important}
+  main.main .crow2{gap:8px!important}
+  main.main .cgh{padding-top:4px!important;padding-bottom:4px!important}
+}

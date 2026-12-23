@@ -1,0 +1,12 @@
+/* tables: one alignment system across the app. Headers sit over their values; every cell starts on the same first line */
+.ltbl .lth>.thr{text-align:right!important}
+.ltbl .lth>.thc{text-align:center!important}
+@media (min-width:761px){
+  .ltbl>.ltr{align-items:start!important;padding-top:13px;padding-bottom:13px}
+  .ltbl>.lth{align-items:end!important}
+  .ltbl>.ltr>.fpill,.ltbl>.ltr>*>.fpill:first-child,.ltbl>.ltr>*>*>.fpill:first-child{margin-top:-2px}
+  .ltbl>.ltr>*>.ftog:only-child,.ltbl>.ltr>.ftog{margin-top:-3px}
+  .ltbl>.ltr>*>.cta-soft.sm:first-child,.ltbl>.ltr>*>.cta.sm:first-child,.ltbl>.ltr>*>.gghost:first-child,.ltbl>.ltr>.cta-soft.sm,.ltbl>.ltr>.cta.sm{margin-top:-7px;margin-bottom:-7px}
+  .ltbl>.ltr>*>.dfield.axsm:only-child,.ltbl>.ltr>*>.dfield:only-child{margin-top:-9px;margin-bottom:-9px}
+  .ltbl>.ltr>*>.axav:first-child,.ltbl>.ltr>*>*>.axav:first-child{margin-top:-6px;margin-bottom:-6px}
+}

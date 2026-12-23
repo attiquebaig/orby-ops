@@ -1,0 +1,25 @@
+
+/* phones: the page's main "+" action floats bottom-right, above the tab bar (same place on every screen) */
+@media (max-width:760px){
+  main.main [data-newreq],main.main [data-newmsg],main.main [data-sadd],main.main [data-fadd],main.main [data-cadd],main.main [data-sqadd],main.main [data-dadd]{position:fixed!important;right:16px!important;left:auto!important;top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;z-index:43!important;width:56px!important;height:56px!important;min-width:0!important;min-height:56px!important;padding:0!important;margin:0!important;border-radius:20px!important;display:grid!important;place-items:center!important;font-size:0!important;gap:0!important;box-shadow:0 10px 24px -8px rgba(79,30,150,.55),0 2px 6px rgba(20,14,40,.16)!important;transition:transform .25s var(--e),opacity .2s,box-shadow .25s var(--e)!important}
+  main.main [data-newreq]>*:not(svg),main.main [data-newmsg]>*:not(svg),main.main [data-sadd]>*:not(svg),main.main [data-fadd]>*:not(svg),main.main [data-cadd]>*:not(svg),main.main [data-sqadd]>*:not(svg),main.main [data-dadd]>*:not(svg){display:none!important}
+  main.main [data-newreq] svg,main.main [data-newmsg] svg,main.main [data-sadd] svg,main.main [data-fadd] svg,main.main [data-cadd] svg,main.main [data-sqadd] svg,main.main [data-dadd] svg{width:22px!important;height:22px!important;margin:0!important}
+  main.main [data-newreq]:active,main.main [data-newmsg]:active,main.main [data-sadd]:active,main.main [data-fadd]:active,main.main [data-cadd]:active,main.main [data-sqadd]:active,main.main [data-dadd]:active{transform:scale(.94)!important}
+  body.mpush main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd]),body:has(.msheet) main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd]){opacity:0!important;pointer-events:none!important;transform:scale(.8)!important}
+  body:has(main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd])) main.main{padding-bottom:calc(176px + env(safe-area-inset-bottom))!important}
+}
+
+/* fab: an ancestor with a reveal transform would trap the fixed button */
+@media (max-width:760px){main.main *:has(>:is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd])),main.main *:has(* :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd])){transform:none!important;filter:none!important;will-change:auto!important;contain:none!important;backdrop-filter:none!important;animation:none!important;opacity:1!important}}
+
+/* fab: schedule's add menu opens just above the button */
+@media (max-width:760px){main.main [data-saddm]:not([hidden]){position:fixed!important;right:16px!important;left:auto!important;top:auto!important;bottom:calc(162px + env(safe-area-inset-bottom))!important;z-index:44!important;transform-origin:100% 100%}main.main [data-saddm] button{text-align:left!important;justify-items:start!important}main.main [data-saddm] button *{text-align:left!important}}
+/* fab: the plus sits dead centre (the hidden label text must not take a grid row) */
+@media (max-width:760px){
+  main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd]){display:flex!important;align-items:center!important;justify-content:center!important;line-height:0!important;letter-spacing:0!important;text-indent:0!important}
+  main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd])>svg{display:block!important;margin:0!important;flex:none}
+  main.main :is([data-newreq],[data-newmsg],[data-sadd],[data-fadd],[data-cadd],[data-sqadd],[data-dadd])>:not(svg){display:none!important}
+  /* messages: the conversation list runs to the bottom of the screen, under the plus and the tab bar */
+  html body:not(.mpush) main.main.mpage[data-mpage]{padding-bottom:0!important}
+  body:not(.mpush) main.mpage .mscroll[data-mrows]{padding-bottom:calc(172px + env(safe-area-inset-bottom))!important}
+}

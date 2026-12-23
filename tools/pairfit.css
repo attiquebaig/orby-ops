@@ -1,0 +1,7 @@
+/* overview: upcoming flights and crew alerts size to their content (no empty band above the footer) */
+@media (min-width:761px){
+  html body main.ovp .card.pair{height:auto!important;align-self:start!important}
+  html body main.ovp .card.pair>.pane{flex:0 0 auto!important;overflow:visible!important;min-height:0!important}
+  html body main.ovp .card.pair>div:last-child{margin-top:auto}
+  html body main.ovp #crew [data-alert]>:first-child{padding-top:16px!important;padding-bottom:16px!important}
+}

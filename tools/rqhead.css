@@ -1,0 +1,6 @@
+/* requests header: title and New request on one line, filters straight underneath */
+@media (min-width:761px){
+  body.tbpage:not(.tbx) main.main{gap:18px!important;padding-top:30px!important}
+  body.tbpage:not(.tbx) main.main>header.rv{align-items:center!important}
+  body.tbpage:not(.tbx) main.main>header.rv>div:first-child{gap:0!important}
+}

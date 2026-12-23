@@ -1,0 +1,8 @@
+/* close (x) buttons: a clear hover state everywhere */
+html body .orby :is(button[aria-label^="Close"]:not(.scrim):not(.bscrim):not(.mscrim),button[data-dx][aria-label],button[data-hclose],button[data-aclose],button.bdx){transition:background-color .2s ease,color .2s ease,box-shadow .2s ease!important}
+@media (hover:hover){
+  html body .orby :is(button[aria-label^="Close"]:not(.scrim):not(.bscrim):not(.mscrim),button[data-dx][aria-label],button[data-hclose],button[data-aclose],button.bdx):hover{background:color-mix(in srgb,var(--accent) 12%,transparent)!important;color:var(--accent-text)!important;box-shadow:none!important}
+}
+html body .orby :is(button[aria-label^="Close"]:not(.scrim):not(.bscrim):not(.mscrim),button[data-dx][aria-label],button[data-hclose],button[data-aclose],button.bdx):active{background:color-mix(in srgb,var(--accent) 18%,transparent)!important}
+html body .orby :is(button[aria-label^="Close"]:not(.scrim):not(.bscrim):not(.mscrim),button[data-dx][aria-label],button[data-hclose],button[data-aclose],button.bdx):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:761px){html body main.ovp>section.ocard{border-radius:18px!important}}

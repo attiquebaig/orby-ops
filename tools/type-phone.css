@@ -1,0 +1,7 @@
+
+/* phone heading scale, the same on every screen: page 26 · detail 20 · section 17 · subsection 15.5 */
+@media (max-width:760px){
+  html body main.main h1,html body main.main h1.h1,html body main.main>header h1,html body main.main.main .fhd h1.h1.h1{font-size:26px!important;line-height:1.15!important;font-weight:650!important;letter-spacing:-.025em!important}
+  html body main.main .fdh h2,html body main.main .cdh h2,html body main.main .sdh h2,html body main.main .dh h2,html body main.main .kdh h2{font-size:20px!important;line-height:1.25!important;letter-spacing:-.015em!important}
+  html body main.main .card>div>h2,html body main.main .card h2,html body main.main .kch h2,html body main.main .ksh h2,html body main.main .cpanel h2,html body main.main section>h2{font-size:17px!important;font-weight:650!important;letter-spacing:-.01em!important}
+}

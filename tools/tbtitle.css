@@ -1,0 +1,13 @@
+/* tbtitle: page titles live in the top bar (desktop: after the workspace; phones: next to the back arrow, with the page actions on the right) */
+.tbtitle{display:none}
+@media (max-width:760px){
+  .tbpage header.top:not(.pushed) .mtitle{display:flex!important;opacity:1!important;transform:none!important;left:56px!important;right:auto!important;padding:0!important;justify-content:flex-start!important;text-align:left!important;font-size:18px!important;font-weight:650!important;letter-spacing:-.015em;max-width:calc(100% - 230px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbx main.main>header.rv>h1{display:none!important}
+  .tbx main.main>header.rv{position:fixed!important;top:env(safe-area-inset-top);right:56px;left:auto!important;height:58px;width:auto!important;margin:0!important;padding:0!important;display:flex!important;align-items:center;gap:2px;z-index:62;animation:none!important;transform:none!important;opacity:1!important;background:none!important;box-shadow:none!important;min-height:0!important;border:0!important}
+  .tbx main.main>header.rv>div{display:flex!important;align-items:center;gap:2px;margin:0!important;padding:0!important;width:auto!important}
+  .tbx main.main>header.rv>div>button:not([data-newmsg]):not([data-sadd]):not([data-fadd]):not([data-cadd]):not([data-sqadd]):not([data-dadd]){width:40px!important;height:40px!important;min-height:40px!important;min-width:40px!important;padding:0!important;border-radius:12px!important;background:none!important;background-image:none!important;box-shadow:none!important;color:var(--ink2)!important;position:relative;justify-content:center;align-items:center;transition:background-color .2s}
+  .tbx main.main>header.rv>div>button:not([data-newmsg]):not([data-sadd]):not([data-fadd]):not([data-cadd]):not([data-sqadd]):not([data-dadd]):active{background:color-mix(in srgb,var(--ink) 7%,transparent)!important}
+  .tbx main.main>header.rv>div>button svg{width:20px!important;height:20px!important}
+  .tbx main.main>header.rv>div>button .qn,.tbx main.main>header.rv>div>button>b,.tbx main.main>header.rv>div>button .ibdg{position:absolute!important;top:2px!important;right:1px!important;min-width:17px!important;height:17px!important;padding:0 5px!important;font-size:10.5px!important;line-height:17px!important;border-radius:99px!important;box-shadow:0 0 0 2px var(--bg)!important}
+  body.mpush.tbx main.main>header.rv>div>button:not([data-newmsg]):not([data-sadd]):not([data-fadd]):not([data-cadd]):not([data-sqadd]):not([data-dadd]){display:none!important}
+}

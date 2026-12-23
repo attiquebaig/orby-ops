@@ -1,0 +1,83 @@
+import sys;sys.path.insert(0,'/tmp')
+from withfont import setup
+from playwright.sync_api import sync_playwright
+W=int(sys.argv[1]);R=[]
+def ok(n,c):R.append((n,bool(c)));
+with sync_playwright() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+  c=b.new_context(viewport={'width':W,'height':900 if W>800 else 844},is_mobile=W<800,has_touch=W<800);setup(c);t=c.new_page()
+  errs=[];t.on('pageerror',lambda e:errs.append(str(e)))
+  U='http://localhost:8800/'
+  D='.dlg:visible'
+  def btn(label):t.locator(D).last.locator('button',has_text=label).last.click();t.wait_for_timeout(350)
+  def derr():return t.locator(D).last.locator('.derr').inner_text()
+  # ---- team
+  t.goto(U+'team/index.html');t.wait_for_timeout(1200)
+  rows=lambda:t.locator('[data-sec=team] [data-person]').count()
+  ok('team rows 20',rows()==20)
+  t.click('[data-tinvite]');t.wait_for_timeout(400);btn('Add teammate');ok('invite needs name','first and last' in derr())
+  t.fill(D+' [data-f=n]','Jordan Lee');t.fill(D+' [data-f=e]','marcus.hale@exampleair.com');t.fill(D+' [data-f=pw]','abcdefgh');btn('Add teammate');ok('invite dup email','already' in derr())
+  t.fill(D+' [data-f=e]','jordan.lee@exampleair.com');t.fill(D+' [data-f=pw]','abc');btn('Add teammate');ok('invite pw length','8 characters' in derr())
+  t.fill(D+' [data-f=pw]','Welcome-2026');btn('Add teammate');ok('invite added',rows()==21 and t.locator('[data-sec=team]').inner_text().count('Jordan Lee')==1)
+  t.click('[data-person=dubois]');t.wait_for_timeout(400);t.select_option(D+' [data-f=role]','amt');btn('Save');ok('cert role needs cert','certificated role' in derr())
+  t.select_option(D+' [data-f=ct]','A&P');t.fill(D+' [data-f=cn]','3456789');btn('Save');t.wait_for_timeout(300)
+  ok('role changed',t.locator('[data-person=dubois]').inner_text().find('Mechanic')>-1 and '6789' in t.locator('[data-person=dubois]').inner_text())
+  t.click('[data-person=ellery]');t.wait_for_timeout(400);ok('own role locked',t.locator(D+' [data-f=role]').is_disabled());t.keyboard.press('Escape');t.wait_for_timeout(300)
+  t.click('[data-person=dunn]');t.wait_for_timeout(400);t.locator(D).last.locator('[data-soff]').click();t.wait_for_timeout(400);btn('Turn off sign-in')
+  ok('sign-in off',t.locator('[data-person=dunn]').get_attribute('class').find('axoff')>-1)
+  t.locator('.toasts button',has_text='Undo').last.click();t.wait_for_timeout(300);ok('undo sign-in off','axoff' not in t.locator('[data-person=dunn]').get_attribute('class'))
+  t.click('[data-mtab=roles]');t.wait_for_timeout(300)
+  vis=lambda s:[e for e in t.query_selector_all(s) if e.is_visible()]
+  if W<800:
+    t.locator('.axrc summary').nth(2).click();t.wait_for_timeout(200)
+  tg=[e for e in vis('[data-role=disp][data-cap=ovr]')][0];tg.click();t.wait_for_timeout(300)
+  ok('save bar shows',t.locator('.axbar.on').count()==1)
+  ok('locked cap disabled',vis('[data-role=disp][data-cap=rts]')[0].is_disabled())
+  t.click('.axbar [data-axsave]');t.wait_for_timeout(400);ok('perm saved',t.evaluate("JSON.parse(sessionStorage.getItem('orby-acct')).perms.disp.indexOf('ovr')>-1"))
+  t.click('[data-mtab=prot]');t.wait_for_timeout(300)
+  if W<800:t.locator('[data-sec=prot] .axrc summary').first.click();t.wait_for_timeout(200)
+  s=vis('[data-prole=acct][data-prec=pay]') if W>800 else vis('[data-prole=do][data-prec=pay]');s[0].select_option('view');t.wait_for_timeout(300)
+  ok('prot save bar',t.locator('.axbar.on').count()==1);t.click('.axbar [data-axdis]');t.wait_for_timeout(300);ok('prot discard',t.locator('.axbar.on').count()==0)
+  # ---- profile
+  t.goto(U+'profile/index.html');t.wait_for_timeout(1200)
+  ok('profile perms reflect role',t.locator('[data-sec=prof] .axperm').inner_text().count('Yes')>=5)
+  t.fill('[data-f="p.email"]','bad');t.wait_for_timeout(200);ok('profile save bar',t.locator('.axbar.on').count()==1)
+  t.click('.axbar [data-axsave]');t.wait_for_timeout(300);ok('email error','valid work email' in t.locator('[data-sec=prof]').inner_text())
+  t.fill('[data-f="p.email"]','morgan.ellery@exampleair.com');t.fill('[data-f="p.name"]','Morgan Ellery-Price');t.click('.axbar [data-axsave]');t.wait_for_timeout(400)
+  ok('name saved',t.locator('.axhero h2').inner_text()=='Morgan Ellery-Price' and t.locator('.axbar.on').count()==0)
+  t.click('[data-mtab=sec]');t.wait_for_timeout(300);t.click('[data-tfaon]');t.wait_for_timeout(400);btn('Next');btn('Next');ok('code required','6 digits' in derr())
+  t.fill(D+' [data-f=code]','123456');btn('Next');ok('recovery codes',t.locator(D+' .axcodes code').count()==8);btn('Done')
+  ok('tfa on',t.locator('.axhero').inner_text().find('2-step on')>-1)
+  t.click('[data-mtab=pref]');t.wait_for_timeout(300);t.click('[data-theme2=dark]');t.wait_for_timeout(300);ok('dark preview',t.evaluate("document.querySelector('.orby').classList.contains('dark')"))
+  t.click('.axbar [data-axdis]');t.wait_for_timeout(300);ok('dark reverted',not t.evaluate("document.querySelector('.orby').classList.contains('dark')"))
+  t.click('[data-mtab=notif]');t.wait_for_timeout(300);ok('critical locked',t.locator('[data-n=aog]').first.is_disabled())
+  # ---- settings
+  t.goto(U+'settings/index.html#ops');t.wait_for_timeout(1200)
+  ok('hash opens section',t.locator('[data-pane] .bhd h2').first.inner_text()=='Operations')
+  t.fill('[data-s="ops.buf"]','abc');t.wait_for_timeout(200);t.click('.axbar [data-axsave]');t.wait_for_timeout(300);ok('number validated','must be a number' in t.locator('[data-pane]').inner_text())
+  t.fill('[data-s="ops.buf"]','50');t.click('.axbar [data-axsave]');t.wait_for_timeout(300);ok('ops saved',t.evaluate("JSON.parse(sessionStorage.getItem('orby-acct')).set.ops.buf")=='50')
+  if W<800:t.click('[data-back2]');t.wait_for_timeout(300);ok('phone back shows list',t.locator('[data-nav2]').is_visible())
+  t.click('[data-sec2=api]');t.wait_for_timeout(300);t.click('[data-newkey]');t.wait_for_timeout(300);btn('Create key');ok('key needs name','Name the system' in derr())
+  t.fill(D+' [data-f=n]','Ops board');t.locator(D).last.locator('input[value="trips:write"]').check();btn('Create key');ok('write needs ip','IP allowlist' in derr())
+  t.fill(D+' [data-f=ip]','52.14.0.0/16');btn('Create key');t.wait_for_timeout(300);ok('key shown once',t.locator(D+' .axkey.big').count()==1);btn('Done')
+  ok('key listed','Ops board' in t.locator('[data-pane]').inner_text())
+  t.click('[data-revoke]');t.wait_for_timeout(300);btn('Revoke key');ok('revoked',t.locator('[data-pane]').inner_text().count('Revoked')>=2)
+  if W<800:t.click('[data-back2]');t.wait_for_timeout(200)
+  t.click('[data-sec2=apt]');t.wait_for_timeout(300);t.click('[data-addapt]');t.wait_for_timeout(300);t.fill(D+' [data-f=i]','KSNA');btn('Add airport');ok('apt dup','already has a rule' in derr())
+  t.fill(D+' [data-f=i]','KBED');t.select_option(D+' [data-f=t]','weight');t.wait_for_timeout(150);t.fill(D+' [data-f=wl]','68000');btn('Add airport');ok('apt added','68,000 lb' in t.locator('[data-pane]').inner_text())
+  if W<800:t.click('[data-back2]');t.wait_for_timeout(200)
+  t.click('[data-sec2=audit]');t.wait_for_timeout(300);txt=t.locator('[data-pane]').inner_text()
+  ok('audit has my changes','Crew report buffer' in txt and 'API key revoked' in txt and 'teammate added' in txt)
+  t.fill('[data-audq]','Leah');t.wait_for_timeout(300);ok('audit search',t.locator('.axaud .ltr').count()>=1 and 'Claire' not in t.locator('.axaud').inner_text())
+  if W<800:t.click('[data-back2]');t.wait_for_timeout(200)
+  t.click('[data-sec2=team]');t.wait_for_timeout(1200);ok('team link',t.url.find('/team/')>-1)
+  # ---- menu wiring
+  t.goto(U+'overview/index.html');t.wait_for_timeout(1200)
+  ok('menu has profile',t.locator('.pmenu [data-acct=profile]').count()==1)
+  for lab,path in [('Profile','/profile/'),('Settings','/settings/'),('Team and roles','/team/')]:
+    t.goto(U+'fleet/index.html');t.wait_for_timeout(900)
+    t.evaluate("(l)=>{[...document.querySelectorAll('.pmenu .mi')].find(a=>a.textContent.trim()===l).click()}",lab);t.wait_for_timeout(900);ok('menu '+lab,path in t.url)
+  ok('no js errors',not errs);
+  if errs:print(errs[:3])
+  b.close()
+f=[n for n,v in R if not v];print('%d/%d'%(len(R)-len(f),len(R)),'FAIL:',f)

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{var _t=null;try{_t=sessionStorage.getItem('orby-theme-tab')}catch(e){}if(!_t){var _m=/(?:^|;)orby-theme=(dark|light|system)/.exec(window.name||'');if(_m)_t=_m[1]}if(!_t){try{_t=localStorage.getItem('orby-theme-pref')}catch(e){}}if(_t==='dark'||(_t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('pre-dark')}catch(e){}</script>
+<style>html.pre-dark,html.pre-dark body{background:#111214}html.pre-dark body{visibility:hidden;animation:orbyshow 0s 1s forwards}@keyframes orbyshow{to{visibility:visible}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ORBY Ops · Compliance</title>
+<meta name="description" content="ORBY Ops compliance: flight release, flight risk (FRAT), flight following, permits, safety reports, manuals and OpSpecs (sample workspace).">
+<link rel="icon" type="image/png" href="../assets/img/orby-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/compliance.css">
+<!-- orby-type-scale-v1 -->
+</head>
+<body>
+<div data-dc-tpl="4" class="orby  " style="--accent: #4F1E96; --accent-text: #4F1E96; --accent-soft: rgba(79,30,150,.09); --accent-glow: rgba(79,30,150,.55); --accent-grad: linear-gradient(150deg,#5a2c9c,#4F1E96);"><header data-dc-tpl="5" class="top" style="height: 80px; padding: 0px 32px 0px 36px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 var(--hi); position: relative; z-index: 35;">
+  <a data-dc-tpl="6" href="#" aria-label="ORBY Ops home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex: 0 0 auto;">
+    <img data-dc-tpl="7" src="../assets/img/orby-logo.png" alt="ORBY" style="height: 24px; width: auto; display: block;">
+    <span data-dc-tpl="8" style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: var(--mute); padding-top: 4px;">OPS</span>
+  </a>
+  <span data-dc-tpl="9" class="hide-l" style="width: 1px; height: 28px; background: var(--line); flex: 0 0 auto;"></span>
+  <div data-dc-tpl="10" class="hide-l" style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; text-align: left; min-height: 44px;">
+    <span data-dc-tpl="11" style="width: 32px; height: 32px; border-radius: 10px; background: var(--accent-grad); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 12.5px; font-weight: 700;">EA</span>
+    <span data-dc-tpl="12" style="display: flex; flex-direction: column;"><span data-dc-tpl="13" style="font-size: 14px; font-weight: 600;">Example Air</span><span data-dc-tpl="14" style="font-size: 12.5px; color: var(--mute);">Charter · Demo</span></span>
+  </div>
+  <div data-dc-tpl="15" style="flex: 1 1 0%; display: flex; justify-content: center; min-width: 0px;">
+    <div data-dc-tpl="16" class="hide-m" style="position: relative; width: 100%; min-width: 200px; max-width: 480px;"><label data-dc-tpl="17" class="fx" style="width: 100%; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0px 16px; border-radius: 14px; color: var(--mute);">
+      <svg data-dc-tpl="18" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle data-dc-tpl="19" cx="11" cy="11" r="6.5"></circle><path data-dc-tpl="20" d="M20 20l-4-4"></path></svg>
+      <input data-dc-tpl="21" type="search" data-search="1" placeholder="Search flights, aircraft, crew, requests…" aria-label="Search flights, aircraft, crew and requests" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: transparent; outline: none; font-size: 14.5px; color: var(--ink);">
+      <span data-dc-tpl="22" class="kbdk">Ctrl K</span>
+    </label><div data-dc-tpl="23" class="sres" data-sres="1" hidden=""></div></div>
+  </div>
+  <div data-dc-tpl="24" class="hact">
+    <button data-dc-tpl="25" class="cta-soft hide-t" data-askbtn="1" aria-expanded="true" title="Ask about your trips, crew, aircraft and money"><svg data-dc-tpl="26" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="27" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg>Ask ORBY</button>
+    <span data-dc-tpl="28" class="hsep hide-t" aria-hidden="true"></span>
+    <button data-dc-tpl="29" class="ib" data-helpbtn="1" aria-label="Help and support" aria-expanded="true" title="Help and support"><svg data-dc-tpl="30" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="31" d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.6M12 17v.4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg></button>
+    <div data-dc-tpl="32" class="npwrap">
+    <button data-dc-tpl="33" class="ib" data-nbtn="1" aria-expanded="true" aria-label="Notifications, 12 new" title="Notifications"><svg data-dc-tpl="34" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="35" d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span data-dc-tpl="36" class="ibdg">12</span></button>
+      
+      <div data-dc-tpl="38" class="npop" data-npanel="1" role="dialog" aria-label="Notifications" hidden>
+        <div data-dc-tpl="39" class="nhead"><div data-dc-tpl="40" style="display: flex; align-items: center; gap: 10px;"><h2 data-dc-tpl="41" style="margin: 0px; font-size: 16px; font-weight: 600;">Notifications</h2><span data-dc-tpl="42" class="ncount" data-ncount="1">12 new</span></div><button data-dc-tpl="43" class="link nmark" data-nmark="1">Mark all as read</button></div>
+        <div data-dc-tpl="44" class="ntabs" role="tablist" aria-label="Filter notifications"><button data-dc-tpl="45" role="tab" aria-selected="true" data-nf="all">All</button><button data-dc-tpl="46" role="tab" aria-selected="false" data-nf="unread">Unread</button><button data-dc-tpl="47" role="tab" aria-selected="false" data-nf="crit">Critical</button></div>
+        <ul data-dc-tpl="48" class="nlist" data-nlist="1"><li data-dc-tpl="49" class="ngrp" data-ngrp="Today">Today</li><li data-dc-tpl="50" class="nli" data-nid="n1" data-crit="1" data-grp="Today"><a data-dc-tpl="51" href="#" class="ni unread crit" data-go="overview#flight-0815"><span data-dc-tpl="52" class="nic c-crit"><svg data-dc-tpl="53" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="54" d="M12 9v4M12 17v.4M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span><span data-dc-tpl="55" class="nb"><span data-dc-tpl="56" class="nt">OPF → TEB blocked · N555EX</span><span data-dc-tpl="57" class="nx">Crew not assigned: no Falcon 50 crew is free for the 08:15 UTC departure.</span><span data-dc-tpl="58" class="nm">Operations · 12 min ago</span></span><span data-dc-tpl="59" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="60" class="nread" data-nread="n1" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="61" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="62" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="63" class="nli" data-nid="n2" data-crit="1" data-grp="Today"><a data-dc-tpl="64" href="#" class="ni unread crit" data-go="overview#flight-1440"><span data-dc-tpl="65" class="nic c-crit"><svg data-dc-tpl="66" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="67" d="M12 9v4M12 17v.4M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span><span data-dc-tpl="68" class="nb"><span data-dc-tpl="69" class="nt">LAX → SFO blocked · N88TL</span><span data-dc-tpl="70" class="nx">Crew qualifications: Sofia Lindqvist not vetted (TSA renewal pending).</span><span data-dc-tpl="71" class="nm">Operations · 28 min ago</span></span><span data-dc-tpl="72" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="73" class="nread" data-nread="n2" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="74" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="75" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="76" class="nli" data-nid="n3" data-crit="" data-grp="Today"><a data-dc-tpl="77" href="#" class="ni unread" data-go="crew#hale"><span data-dc-tpl="78" class="nic c-crew"><svg data-dc-tpl="79" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="80" d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.4M15.5 3.6a3.5 3.5 0 0 1 0 6.8"></path></svg></span><span data-dc-tpl="81" class="nb"><span data-dc-tpl="82" class="nt">Marcus Hale would reach 16.0 h</span><span data-dc-tpl="83" class="nx">Company duty limit (GOM 14 h) on TEB → MIA. The 17:20 UTC departure is held.</span><span data-dc-tpl="84" class="nm">Crew · 41 min ago</span></span><span data-dc-tpl="85" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="86" class="nread" data-nread="n3" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="87" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="88" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="89" class="nli" data-nid="n4" data-crit="" data-grp="Today"><a data-dc-tpl="90" href="#" class="ni unread" data-go="requests#teb-vny"><span data-dc-tpl="91" class="nic c-req"><svg data-dc-tpl="92" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="93" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="94" class="nb"><span data-dc-tpl="95" class="nt">New request · TEB → VNY</span><span data-dc-tpl="96" class="nx">Ethan Caldwell · ORBY app · 6 pax · Wed, Nov 11. All checks pass.</span><span data-dc-tpl="97" class="nm">Requests · 1 h ago</span></span><span data-dc-tpl="98" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="99" class="nread" data-nread="n4" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="100" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="101" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="102" class="nli" data-nid="n5" data-crit="" data-grp="Today"><a data-dc-tpl="103" href="#" class="ni unread" data-go="requests#dal-sjd"><span data-dc-tpl="104" class="nic c-req"><svg data-dc-tpl="105" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="106" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="107" class="nb"><span data-dc-tpl="108" class="nt">New request · DAL → SJD → DAL</span><span data-dc-tpl="109" class="nx">Hartwell Capital · Direct · 5 pax. 3 checks need attention.</span><span data-dc-tpl="110" class="nm">Requests · 2 h ago</span></span><span data-dc-tpl="111" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="112" class="nread" data-nread="n5" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="113" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="114" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="115" class="nli" data-nid="n6" data-crit="" data-grp="Today"><a data-dc-tpl="116" href="#" class="ni unread" data-go="requests#opf-teb"><span data-dc-tpl="117" class="nic c-req"><svg data-dc-tpl="118" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="119" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="120" class="nb"><span data-dc-tpl="121" class="nt">Quote v2 not opened yet · OPF → TEB</span><span data-dc-tpl="122" class="nx">Skyline Brokers. The hold on N10QR ends Sat, Nov 7 · 22:00 UTC.</span><span data-dc-tpl="123" class="nm">Requests · 3 h ago</span></span><span data-dc-tpl="124" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="125" class="nread" data-nread="n6" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="126" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="127" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="128" class="nli" data-nid="n7" data-crit="" data-grp="Today"><a data-dc-tpl="129" href="#" class="ni unread" data-soon="Messages"><span data-dc-tpl="130" class="nic c-msg"><svg data-dc-tpl="131" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="132" d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span data-dc-tpl="133" class="nb"><span data-dc-tpl="134" class="nt">AI draft ready</span><span data-dc-tpl="135" class="nx">Danish has provided a receipt for the wire payment.</span><span data-dc-tpl="136" class="nm">Messages · 3 h ago</span></span><span data-dc-tpl="137" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="138" class="nread" data-nread="n7" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="139" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="140" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="141" class="nli" data-nid="n8" data-crit="" data-grp="Today"><a data-dc-tpl="142" href="#" class="ni unread" data-go="overview#att-flags"><span data-dc-tpl="143" class="nic c-flag"><svg data-dc-tpl="144" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="145" d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></span><span data-dc-tpl="146" class="nb"><span data-dc-tpl="147" class="nt">2 flags from ORBY need an answer</span><span data-dc-tpl="148" class="nx">Legality sync is older than the staleness window, and an unanswered catering change.</span><span data-dc-tpl="149" class="nm">ORBY flags · 5 h ago</span></span><span data-dc-tpl="150" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="151" class="nread" data-nread="n8" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="152" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="153" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="154" class="ngrp" data-ngrp="Earlier">Earlier</li><li data-dc-tpl="155" class="nli" data-nid="n9" data-crit="" data-grp="Earlier"><a data-dc-tpl="156" href="#" class="ni unread" data-go="overview#fleet-N10QR"><span data-dc-tpl="157" class="nic c-mx"><svg data-dc-tpl="158" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="159" d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg></span><span data-dc-tpl="160" class="nb"><span data-dc-tpl="161" class="nt">N10QR returned to service</span><span data-dc-tpl="162" class="nx">Tire squawk corrected Nov 5 · RTS Ray Dunn, A&amp;P.</span><span data-dc-tpl="163" class="nm">Maintenance · Yesterday</span></span><span data-dc-tpl="164" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="165" class="nread" data-nread="n9" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="166" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="167" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="168" class="nli" data-nid="n10" data-crit="" data-grp="Earlier"><a data-dc-tpl="169" href="#" class="ni unread" data-soon="Wallet"><span data-dc-tpl="170" class="nic c-wallet"><svg data-dc-tpl="171" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="172" d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 7l12-4 1 4M16.5 13.5h.01"></path></svg></span><span data-dc-tpl="173" class="nb"><span data-dc-tpl="174" class="nt">4 payouts ready to claim</span><span data-dc-tpl="175" class="nx">Flights landed and client payments cleared.</span><span data-dc-tpl="176" class="nm">Wallet · Yesterday</span></span><span data-dc-tpl="177" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="178" class="nread" data-nread="n10" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="179" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="180" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="181" class="nli" data-nid="n11" data-crit="" data-grp="Earlier"><a data-dc-tpl="182" href="#" class="ni unread" data-soon="Damage"><span data-dc-tpl="183" class="nic c-dmg"><svg data-dc-tpl="184" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="185" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM12 8v4M12 15.5v.4"></path></svg></span><span data-dc-tpl="186" class="nb"><span data-dc-tpl="187" class="nt">1 damage report to review</span><span data-dc-tpl="188" class="nx">Reported by crew. Maintenance decides whether it affects airworthiness.</span><span data-dc-tpl="189" class="nm">Damage · Yesterday</span></span><span data-dc-tpl="190" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="191" class="nread" data-nread="n11" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="192" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="193" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li><li data-dc-tpl="194" class="nli" data-nid="n12" data-crit="" data-grp="Earlier"><a data-dc-tpl="195" href="#" class="ni unread" data-go="requests#sfo-las"><span data-dc-tpl="196" class="nic c-req"><svg data-dc-tpl="197" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="198" d="M4 13h4l2 3h4l2-3h4M5.5 5h13l1.5 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"></path></svg></span><span data-dc-tpl="199" class="nb"><span data-dc-tpl="200" class="nt">Booking confirmed · SFO → LAS</span><span data-dc-tpl="201" class="nx">Rafael Ortiz · instant book · payment captured.</span><span data-dc-tpl="202" class="nm">Requests · Nov 5</span></span><span data-dc-tpl="203" class="ndot" aria-label="Unread"></span></a><button data-dc-tpl="204" class="nread" data-nread="n12" aria-label="Mark as read" title="Mark as read"><svg data-dc-tpl="205" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="206" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li></ul>
+        <div data-dc-tpl="207" class="nempty" data-nempty="1" hidden=""><span data-dc-tpl="208" class="nic c-ok"><svg data-dc-tpl="209" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="210" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><b data-dc-tpl="211">You're all caught up</b><span data-dc-tpl="212">New alerts, requests and messages appear here.</span></div>
+        <div data-dc-tpl="213" class="nfoot"><a data-dc-tpl="214" href="#" data-soon="Settings">Notification settings</a><span data-dc-tpl="215">Critical alerts also go to your mobile by text, then a call.</span></div>
+      </div>
+      
+    </div>
+    <div data-dc-tpl="216" class="pwrap">
+      <button data-dc-tpl="217" class="prof" data-prof="1" aria-haspopup="menu" aria-expanded="true" aria-label="Morgan Ellery, account menu">
+        <span data-dc-tpl="218" class="av">ME</span>
+        <span data-dc-tpl="219" class="hide-t" style="display: flex; flex-direction: column; text-align: left;"><span data-dc-tpl="220" style="font-size: 14px; font-weight: 600; color: var(--ink);">Morgan Ellery</span><span data-dc-tpl="221" style="font-size: 12.5px; color: var(--mute);">Operations · Example Air</span></span>
+        <svg data-dc-tpl="222" class="pchev hide-t" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="223" d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      
+      <div data-dc-tpl="225" class="pscrim" data-pscrim="1"></div>
+      <div data-dc-tpl="226" class="pmenu" data-pmenu="1" role="menu" aria-label="Account" hidden>
+        <div data-dc-tpl="227" class="phead"><span data-dc-tpl="228" class="av lg">ME</span><span data-dc-tpl="229" style="display: flex; flex-direction: column; min-width: 0px;"><span data-dc-tpl="230" style="font-size: 14.5px; font-weight: 600; color: var(--ink);">Morgan Ellery</span><span data-dc-tpl="231" style="font-size: 13px; color: var(--mute);">Operations · Example Air</span></span></div>
+        <div data-dc-tpl="232" class="pgrp">
+          <a href="#" class="mi" role="menuitem" data-acct="profile"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20v-1.5A3.5 3.5 0 0 0 15.5 15h-7A3.5 3.5 0 0 0 5 18.5V20M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>Profile</a>
+          <a data-dc-tpl="233" href="#" class="mi" role="menuitem"><svg data-dc-tpl="234" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="235" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Settings</a>
+          <a data-dc-tpl="236" href="#" class="mi" role="menuitem"><svg data-dc-tpl="237" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="238" d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.4M15.5 3.6a3.5 3.5 0 0 1 0 6.8"></path></svg>Team and roles</a>
+          <button data-dc-tpl="239" class="mi" data-theme="1" role="menuitemcheckbox" aria-checked="false"><svg data-dc-tpl="240" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="241" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-dc-tpl="242" style="flex: 1 1 0%; text-align: left;">Dark mode</span><span data-dc-tpl="243" class="msw " aria-hidden="true"><b data-dc-tpl="244"></b></span></button>
+        </div>
+        <div data-dc-tpl="245" class="pgrp">
+          <a data-dc-tpl="246" href="Login.dc.html" class="mi" role="menuitem" data-signout="1"><svg data-dc-tpl="247" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="248" d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"></path></svg>Sign out</a>
+        </div>
+      </div>
+      
+    </div>
+  </div></header><div data-dc-tpl="250" class="hscrim" data-hscrim="1" hidden></div><aside data-dc-tpl="251" class="help" data-help="1" role="dialog" aria-modal="true" aria-labelledby="help-h" hidden>
+  <div data-dc-tpl="252" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px 14px;">
+    <div data-dc-tpl="253" style="display: flex; flex-direction: column; gap: 3px;">
+      <h2 data-dc-tpl="254" id="help-h" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Help and support</h2>
+      <span data-dc-tpl="255" style="font-size: 13.5px; color: var(--mute);">Answers for this page, how-tos and the ORBY team</span>
+    </div>
+    <button data-dc-tpl="256" class="btn" data-hclose="1" aria-label="Close help" style="width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: var(--ink2); background: transparent;"><svg data-dc-tpl="257" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="258" d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div data-dc-tpl="259" class="hbody">
+    <label data-dc-tpl="260" class="fx" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0px 14px; border-radius: 12px; color: var(--mute);"><svg data-dc-tpl="261" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="262" d="M20 20l-4-4M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z"></path></svg><input data-dc-tpl="263" type="search" data-hq="1" placeholder="Search help" aria-label="Search help" style="flex: 1 1 0%; min-width: 0px; border: 0px; outline: none; background: transparent; font-size: 14px; color: var(--ink);"></label>
+    <p data-dc-tpl="264" style="margin: 0px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); font-size: 13.5px; line-height: 1.55; color: var(--ink2);"><b data-dc-tpl="265" style="font-weight: 600; color: var(--ink);">Help explains how ORBY Ops works.</b> For questions about your own trips, crew, aircraft or money, use Ask ORBY in the top bar.</p>
+    <section data-hsec="1" style="display: flex; flex-direction: column; gap: 8px;"><span class="hk">On this page · Compliance</span><details class="hq"><summary>When can a flight be released?</summary><p>Only when every release check passes: crew assigned, crew qualifications, duty and rest, aircraft airworthy, flight risk (FRAT), flight locating, and permits or eAPIS for international legs. The PIC then accepts the release in the crew app.</p></details><details class="hq"><summary>Held versus blocked</summary><p>Blocked means a check fails and nothing in Compliance can clear it until something changes, such as crew being assigned. Held means the company duty limit (GOM 14 h) is reached: change the crew, or record a company-policy override with a reason. Part 135 limits are never overridden.</p></details><details class="hq"><summary>How does the FRAT work?</summary><p>The PIC enters it in the crew app. Medium (12 and over, or any yellow item) needs a mitigation note from the PIC. High (20 and over, or any red item) needs approval from the Director of Safety, Chief Pilot or Director of Operations.</p></details><details class="hq"><summary>Who can see who filed a safety report?</summary><p>Nobody by default. The reporter is stored separately and never named in the audit log. Revealing a reporter needs a reason and is recorded in the identity access log, which cannot be edited.</p></details></section>
+    <section data-dc-tpl="272" data-hsec="1" style="display: flex; flex-direction: column; gap: 8px;">
+      <span data-dc-tpl="273" class="hk">Common tasks</span>
+      <details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Release a flight</span></summary><p data-dc-tpl="277"><span class="sc-interp">In Compliance, pick the flight in the release queue, assign crew and clear each check. Release unlocks only when every check passes; the PIC then accepts in the crew app.</span></p></details><details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Approve an AI draft reply</span></summary><p data-dc-tpl="277"><span class="sc-interp">In Messages, filter AI drafts, read or edit the draft, then Approve and send. Discard removes it. Nothing reaches a client without your approval.</span></p></details><details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Claim a payout</span></summary><p data-dc-tpl="277"><span class="sc-interp">In Wallet, a flight becomes claimable once it has landed and the client’s payment has cleared. Select it and claim; the ORBY operator fee is already deducted.</span></p></details><details data-dc-tpl="275" class="hq"><summary data-dc-tpl="276"><span class="sc-interp">Invite a teammate</span></summary><p data-dc-tpl="277"><span class="sc-interp">Settings, Team and roles, Invite teammate. What a person can do comes from their role.</span></p></details>
+    </section>
+    <span data-dc-tpl="278" data-hnone="1" style="display: none; font-size: 13.5px; color: var(--mute);">No help topics match. Ask ORBY answers questions about your own trips, crew and money, or write to the ORBY team below.</span>
+    <section data-dc-tpl="279" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; background: var(--surf); box-shadow: 0 0 0 1px var(--line);">
+      <div data-dc-tpl="280" style="display: flex; flex-direction: column; gap: 4px;">
+        <span data-dc-tpl="281" style="font-size: 15.5px; font-weight: 600;">Contact ORBY support</span>
+        <span data-dc-tpl="282" style="font-size: 13.5px; color: var(--ink2); line-height: 1.55;">For billing, your ORBY agreement, integrations or something that isn't working.</span>
+      </div>
+      <div data-dc-tpl="283" data-hform="1" style="display: flex; flex-direction: column; gap: 10px;">
+        <select data-dc-tpl="284" class="hfield" data-htopic="1" aria-label="Topic"><option data-dc-tpl="285">Something isn't working</option><option data-dc-tpl="286">Bookings and payments</option><option data-dc-tpl="287">Billing and my ORBY agreement</option><option data-dc-tpl="288">Integrations</option><option data-dc-tpl="289">Account and access</option></select>
+        <textarea data-dc-tpl="290" class="hfield" data-hmsg="1" rows="4" aria-label="Your message" placeholder="What happened, and what did you expect?" style="resize: vertical; min-height: 96px;"></textarea>
+        <label data-dc-tpl="291" style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink2);"><input data-dc-tpl="292" type="checkbox" class="ckb" data-hctx="1" checked="">Include this page and workspace details</label>
+        <span data-dc-tpl="293" data-herr="1" style="display: none; font-size: 13.5px; color: var(--alert);">Write a short message first.</span>
+        <button data-dc-tpl="294" class="cta sm" data-hsend="1" style="align-self: flex-start;"><svg data-dc-tpl="295" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="296" d="M4 12l16-8-6 16-2-7z"></path></svg>Send to ORBY support</button>
+      </div>
+      <div data-dc-tpl="297" data-hok="1" style="display: none; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--okbg); color: var(--ok); font-size: 13.5px; line-height: 1.5;"><svg data-dc-tpl="298" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="299" d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-dc-tpl="300"><b data-dc-tpl="301" style="font-weight: 600;">Message ready for ORBY support.</b> <span data-dc-tpl="302" style="color: var(--ink2);">Sample workspace: nothing was sent.</span></span></div>
+    </section>
+    <div data-dc-tpl="303" style="padding: 12px 14px; border-radius: 14px; background: var(--alertbg); font-size: 13.5px; line-height: 1.55; color: var(--ink);"><b data-dc-tpl="304" style="font-weight: 600;">Safety or operational emergency?</b> Follow your GOM and contact your Director of Operations. ORBY support can't release, ground or dispatch aircraft.</div>
+    <div data-dc-tpl="305" style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--mute);"><span data-dc-tpl="306"><span data-dc-tpl="307" class="kbd">Ctrl</span> <span data-dc-tpl="308" class="kbd">K</span> Search</span><span data-dc-tpl="309"><span data-dc-tpl="310" class="kbd">Esc</span> Close panels</span></div>
+  </div></aside><div data-dc-tpl="312" class="hscrim" data-ascrim="1" hidden></div><aside data-dc-tpl="313" class="help ask" data-ask="1" role="dialog" aria-modal="true" aria-labelledby="ask-h" hidden>
+  <div data-dc-tpl="314" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px 14px;">
+    <div data-dc-tpl="315" style="display: flex; align-items: center; gap: 12px;">
+      <span data-dc-tpl="316" class="aspark"><svg data-dc-tpl="317" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="318" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg></span>
+      <div data-dc-tpl="319" style="display: flex; flex-direction: column; gap: 3px;"><h2 data-dc-tpl="320" id="ask-h" style="margin: 0px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Ask ORBY</h2><span data-dc-tpl="321" style="font-size: 13.5px; color: var(--mute);">Answers from your trips, crew, aircraft and money</span></div>
+    </div>
+    <button data-dc-tpl="322" class="btn" data-aclose="1" aria-label="Close Ask ORBY" style="width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: var(--ink2); background: transparent;"><svg data-dc-tpl="323" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="324" d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div data-dc-tpl="325" class="hbody athread" data-athread="1" aria-live="polite">
+    <div data-dc-tpl="326" class="aintro" data-aintro="1">
+      <p data-dc-tpl="327" style="margin: 0px; font-size: 14.5px; line-height: 1.6; color: var(--ink2);">Ask about today's operation. ORBY answers from your workspace and links to the source. It never changes anything on its own.</p>
+      <div data-dc-tpl="328" class="achips"><button data-dc-tpl="329" class="achip" data-aq="blocked">Which flights are blocked today?</button><button data-dc-tpl="330" class="achip" data-aq="duty">Who is close to a duty limit?</button><button data-dc-tpl="331" class="achip" data-aq="quotes">Which quotes are waiting on clients?</button><button data-dc-tpl="332" class="achip" data-aq="revenue">How did revenue do in the last 30 days?</button></div>
+    </div>
+  </div>
+  <form data-dc-tpl="333" class="acomp" data-aform="1">
+    <span data-dc-tpl="334" class="fld fx" style="flex: 1 1 0%; height: 48px; border-radius: 14px;"><input data-dc-tpl="335" data-ain="1" type="text" placeholder="Ask about flights, crew, quotes…" aria-label="Ask ORBY a question" style="flex: 1 1 0%; min-width: 0px; border: 0px; outline: none; background: transparent; padding: 0px 14px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14.5px; color: var(--ink);"></span>
+    <button data-dc-tpl="336" type="submit" class="cta sm" data-asend="1" aria-label="Send question" style="width: 48px; height: 48px; padding: 0px; justify-content: center;"><svg data-dc-tpl="337" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="338" d="M4 12l16-8-6 16-2-7z"></path></svg></button>
+  </form>
+  <span data-dc-tpl="339" style="padding: 0px 24px 18px; font-size: 12.5px; color: var(--mute);">Sample workspace: answers use sample data.</span></aside><div data-dc-tpl="340" style="display: flex; align-items: flex-start;"><div data-dc-tpl="341" class="railbox">
+  
+  <aside data-dc-tpl="344" class="panel" aria-label="Sidebar" style="z-index: 30;">
+    <button data-dc-tpl="345" class="btn tgl" aria-label="Expand menu" aria-expanded="false" style="width: 44px; height: 44px; margin: 0px 3px 10px; border-radius: 14px; background: transparent; display: grid; place-items: center; color: var(--mute);">
+      <svg data-dc-tpl="346" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="347" d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg>
+    </button>
+    <nav data-dc-tpl="348" aria-label="Main" style="display: flex; flex-direction: column; gap: 2px;">
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Operations</span></b></div>
+        
+          <a data-dc-tpl="353" href="../overview/index.html" class="nav " aria-current="false" aria-label="Overview">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Overview</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Overview</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../requests/index.html" class="nav " aria-current="false" aria-label="Requests, 3 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Requests</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">3</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Requests · 3</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../messages/index.html" class="nav " aria-current="false" aria-label="Messages, 5 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 5h16v11H9l-5 4z"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Messages</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">5</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Messages · 5</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../schedule/index.html" class="nav " aria-current="false" aria-label="Schedule">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Schedule</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Schedule</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../fleet/index.html" class="nav " aria-current="false" aria-label="Fleet">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 14l7-2V6a2 2 0 0 1 4 0v6l7 2v2l-7-1v4l2 1.5V22l-4-1-4 1v-1.5L10 19v-4l-7 1z"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Fleet</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Fleet</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../crew/index.html" class="nav " aria-current="false" aria-label="Crew">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Crew</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Crew</span></span>
+          </a>
+        
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Safety &amp; maintenance</span></b></div>
+        
+          <a data-dc-tpl="353" href="index.html" class="nav on" aria-current="page" aria-label="Compliance">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Compliance</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Compliance</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../logbooks/index.html" class="nav " aria-current="false" aria-label="Logbooks">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Logbooks</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Logbooks</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../maintenance/index.html" class="nav " aria-current="false" aria-label="Maintenance">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M14.5 5.5a4 4 0 0 0-5.3 5.3L4 16l4 4 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.7-.7-.7-2.7z"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Maintenance</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Maintenance</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../damage/index.html" class="nav " aria-current="false" aria-label="Damage, 1 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 4l9 16H3zM12 10v4M12 17v.5"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Damage</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">1</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Damage · 1</span></span>
+          </a>
+        
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Finance</span></b></div>
+        
+          <a data-dc-tpl="353" href="../finance/index.html" class="nav " aria-current="false" aria-label="Finance">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2.2 0 3 6 1.6 6 4.6 0 1.4-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v1.5M12 16.5V18"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Finance</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Finance</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../wallet/index.html" class="nav " aria-current="false" aria-label="Wallet, 4 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M4 7h15v12H4zM4 7l11-3v3M15 13h2"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Wallet</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">4</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Wallet · 4</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../incidentals/index.html" class="nav " aria-current="false" aria-label="Incidentals, 1 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Incidentals</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">1</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Incidentals · 1</span></span>
+          </a>
+        
+      
+        <div data-dc-tpl="350" class="grp"><b data-dc-tpl="351"><span class="sc-interp">Business</span></b></div>
+        
+          <a data-dc-tpl="353" href="../clients/index.html" class="nav " aria-current="false" aria-label="Clients">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5c1.6.7 2.6 2.6 3 5.5"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Clients</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Clients</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../pricing/index.html" class="nav " aria-current="false" aria-label="Pricing">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 12V4h8l9 9-8 8zM7.5 8.5h.01"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Pricing</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Pricing</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../empty-legs/index.html" class="nav " aria-current="false" aria-label="Empty legs, 3 new">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 20h18M5 14l3-1 3-5 2-.5-1 4 4-1.5 3-3 2 .5-2 4-11 4.5z"></path></svg><span data-dc-tpl="358" class="dot"></span></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">Empty legs</span></span>
+            <span data-dc-tpl="361" class="bdg"><span class="sc-interp">3</span></span>
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">Empty legs · 3</span></span>
+          </a>
+        
+          <a data-dc-tpl="353" href="../billing/index.html" class="nav " aria-current="false" aria-label="ORBY billing">
+            <span data-dc-tpl="354" class="ico"><svg data-dc-tpl="355" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="356" d="M3 6h18v12H3zM3 10h18M7 15h4"></path></svg></span>
+            <span data-dc-tpl="359" class="lbl"><span class="sc-interp">ORBY billing</span></span>
+            
+            <span data-dc-tpl="362" class="tip"><span class="sc-interp">ORBY billing</span></span>
+          </a>
+        
+      
+    </nav>
+  </aside></div><main class="main cpage kpage" data-kpage><header class="fhd rv"><h1 class="h1">Compliance</h1><div class="fact"><button class="cta-soft" data-kparams aria-label="FRAT parameters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lgt">FRAT parameters</span></button><button class="cta-soft" data-kpmore aria-label="More compliance actions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button><button class="cta" data-kexport aria-label="Audit export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span class="lgt">Audit export</span></button></div></header><div class="crow2 rv" style="animation-delay:.05s"><div class="cviews" data-kviews role="tablist" aria-label="Compliance views"></div><label class="ssearch" data-ksw><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-4-4M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z"/></svg><input type="search" data-ksearch placeholder="Flight, tail, crew or client" aria-label="Search the release queue"></label></div><section class="cws kws rv" data-kws aria-live="polite" style="animation-delay:.08s"></section></main></div><nav data-dc-tpl="595" class="mbar" aria-label="Quick navigation" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; justify-content: space-around; padding: 8px; border-radius: 22px; background: var(--surf); box-shadow: var(--raiseL);">
+  
+    <a data-dc-tpl="597" href="../overview/index.html" class="btn" aria-label="Overview" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="598" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="599" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>
+      <span data-dc-tpl="600" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Overview</span></span>
+    </a>
+  
+    <a data-dc-tpl="597" href="../requests/index.html" class="btn" aria-label="Requests" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="598" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="599" d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg>
+      <span data-dc-tpl="600" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Requests</span></span>
+    </a>
+  
+    <a data-dc-tpl="597" href="../schedule/index.html" class="btn" aria-label="Schedule" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="598" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="599" d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"></path></svg>
+      <span data-dc-tpl="600" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Schedule</span></span>
+    </a>
+  
+    <a data-dc-tpl="597" href="../crew/index.html" class="btn" aria-label="Crew" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="598" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="599" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+      <span data-dc-tpl="600" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">Crew</span></span>
+    </a>
+  
+    <a data-dc-tpl="597" href="#" class="btn" aria-label="More" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 52px; border-radius: 16px; background: transparent; color: var(--ink2); text-decoration: none;">
+      <svg data-dc-tpl="598" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="599" d="M5 12h.01M12 12h.01M19 12h.01"></path></svg>
+      <span data-dc-tpl="600" style="font-size: 11.5px; font-weight: 600;"><span class="sc-interp">More</span></span>
+    </a>
+  </nav></div>
+<script src="../assets/js/compliance.js" defer></script>
+</body>
+</html>

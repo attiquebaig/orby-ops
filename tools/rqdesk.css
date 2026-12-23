@@ -1,0 +1,13 @@
+/* request detail on desktop: key facts on one line, tighter card spacing */
+@media (min-width:761px){
+  .rqdetail{padding:24px 26px!important}
+  .rqdetail [data-req]{gap:18px!important}
+  .rqdetail [data-req]>.strip>div{padding:12px 16px!important}
+  .rqdetail [data-next]{padding:16px 20px!important;gap:12px!important}
+  main.main .rqi{gap:4px!important}
+}
+@media (min-width:1101px){
+  .rqdetail [data-req]>.strip{display:grid!important;grid-template-columns:1.35fr 1fr 1.1fr 1fr 1fr!important}
+  .rqdetail [data-req]>.strip>div{grid-column:auto!important;grid-row:auto!important;border-top:0!important}
+  .rqdetail [data-req]>.strip>div+div{border-left:1px solid var(--line)!important}
+}

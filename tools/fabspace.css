@@ -1,0 +1,7 @@
+/* phones: lists run down to the tab bar; the plus floats over them */
+@media (max-width:760px){
+  html body:has(main.main [data-fadd]) main.main.fpage,html body:has(main.main [data-sadd]) main.main.spage{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  html body main.main.fpage .fls{padding-bottom:84px!important}
+  html body main.main.spage .sagenda{padding-bottom:84px!important}
+  html body main.main.fpage .flh select{zoom:.92;font-weight:600}
+}
