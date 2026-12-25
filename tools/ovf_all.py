@@ -1,6 +1,8 @@
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
 import asyncio
 from playwright.async_api import async_playwright
-OVF=open('/home/claude/tools/ovf.js').read()
+OVF=open(ROOT + '/tools/ovf.js').read()
 CASES=[('wallet/index.html',''),('wallet/index.html#history',''),('wallet/index.html#ready',''),('incidentals/index.html',''),('incidentals/index.html#questioned',''),('incidentals/index.html#closed',''),('finance/index.html',''),('finance/index.html#payouts',''),('finance/index.html#invoices',''),('finance/index.html#owners',''),('finance/index.html#cancellations',''),('finance/index.html#tax',''),('finance/index.html#disputes',''),('finance/index.html#expenses',''),('maintenance/index.html',''),('maintenance/index.html#sq-3318',''),('maintenance/index.html#inspections',''),('maintenance/index.html#records',''),('maintenance/index.html#mel',''),('damage/index.html',''),('damage/index.html#dmg-1042',''),('logbooks/index.html',''),('logbooks/index.html#whitaker',''),('logbooks/index.html#flight-logs',''),('logbooks/index.html#minimums',''),('logbooks/index.html#disputes',''),('requests/index.html',"document.querySelector('.rqi[data-id=dal-sjd]').click()"),('index.html',''),('crew-app/index.html',''),('overview/index.html',''),('overview/index.html',"document.querySelector('.ocard .ohead').click()"),('requests/index.html',''),('requests/index.html',"document.querySelectorAll('.rqi')[2].click()"),
 ('messages/index.html',''),('messages/index.html',"document.querySelector('.mlist button, .mlist [data-cid]')&&document.querySelector('.mlist button').click()"),('schedule/index.html',''),('schedule/index.html',"document.querySelector('.sagenda [data-ev]').click()"),
 ('fleet/index.html',''),('fleet/index.html#N92VT',''),('crew/index.html',''),('crew/index.html#calendar',''),('crew/index.html#approvals',''),('crew/index.html#travel',''),('crew/index.html#notices',''),

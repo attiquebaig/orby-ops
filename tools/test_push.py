@@ -1,3 +1,5 @@
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
 import asyncio
 from playwright.async_api import async_playwright
 async def main():
@@ -16,21 +18,21 @@ async def main():
                 pg = await ctx.new_page(); errs=[]
                 pg.on('pageerror', lambda e: errs.append(str(e)))
                 await pg.goto('http://localhost:8800/'+url, wait_until='networkidle'); await pg.wait_for_timeout(500)
-                if not mob: await pg.screenshot(path=f'/home/claude/shots/r-{name}-{mode}.png')
+                if not mob: await pg.screenshot(path=f'{ROOT}/shots/r-{name}-{mode}.png')
                 res=''
                 if open_js:
                     await pg.evaluate(open_js); await pg.wait_for_timeout(500)
                     pushed = await pg.evaluate("document.querySelector('header.top').classList.contains('pushed')")
                     t = await pg.evaluate("(document.querySelector('header.top .mtitle')||{}).textContent")
                     if mob:
-                        await pg.screenshot(path=f'/home/claude/shots/r-{name}-pushed.png')
+                        await pg.screenshot(path=f'{ROOT}/shots/r-{name}-pushed.png')
                         await pg.click('header.top .mback'); await pg.wait_for_timeout(500)
                         back = await pg.evaluate("!document.querySelector('header.top').classList.contains('pushed')")
                         vis = await pg.locator(list_sel).first.is_visible()
                         res=f'pushed={pushed} title={t!r} back_ok={back} list_visible={vis}'
                     else:
                         res=f'pushed(desktop, expect False)={pushed}'
-                if mob: await pg.screenshot(path=f'/home/claude/shots/r-{name}-{mode}.png')
+                if mob: await pg.screenshot(path=f'{ROOT}/shots/r-{name}-{mode}.png')
                 print(mode, name, res, 'errors:', errs)
                 await pg.close()
             await ctx.close()

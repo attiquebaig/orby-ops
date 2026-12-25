@@ -1,7 +1,9 @@
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
 import asyncio, sys
 from playwright.async_api import async_playwright
 URL = 'http://localhost:8800/crew/index.html'
-OUT = '/home/claude/shots/'
+OUT = ROOT + '/shots/'
 
 async def run(mode):
     async with async_playwright() as p:

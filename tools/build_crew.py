@@ -1,6 +1,8 @@
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
 import re, sys
-S = '/home/claude/src/'
-T = '/home/claude/tools/'
+S = ROOT + '/src/'
+T = ROOT + '/tools/'
 fleet_html = open(S + 'fleet/index.html', encoding='utf-8').read()
 fleet_js = open(S + 'assets/js/fleet.js', encoding='utf-8').read()
 fleet_css = open(S + 'assets/css/fleet.css', encoding='utf-8').read()

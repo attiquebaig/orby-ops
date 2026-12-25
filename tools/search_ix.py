@@ -1,10 +1,12 @@
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
 import json,re,subprocess
-S='/home/claude/src/'
+S=ROOT + '/src/'
 # data from the shared data files
 js=r"""const fs=require('fs');const vm=require('vm');const ctx={};vm.createContext(ctx);
 for(const f of ['crew-data.js','maint-data.js','business-data.js','finance-data.js'])vm.runInContext(fs.readFileSync(f,'utf8').replace(/^var /gm,'globalThis.'),ctx);
 console.log(JSON.stringify({C:ctx.C,CL:ctx.CL,ORG:ctx.ORG,SQ:ctx.SQ,TR:ctx.TR}));"""
-X=json.loads(subprocess.check_output(['node','-e',js],cwd='/home/claude/tools'))
+X=json.loads(subprocess.check_output(['node','-e',js],cwd=ROOT + '/tools'))
 t=open(S+'assets/js/fleet.js').read()
 D,_=json.JSONDecoder().raw_decode(t[t.find('var D={"now": "2026-11-06T08:00:00Z"')+6:])
 i=t.find('IX=[');j=t.find('],act=-1',i);OLD=json.loads(t[i+3:j+1])
